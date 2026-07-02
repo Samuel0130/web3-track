@@ -1,0 +1,401 @@
+Property,repo_path,severity,tag,subtag,description
+1,0315ba9d8121,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+2,0315ba9d8121,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+3,0315ba9d8121,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+4,0315ba9d8121,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+5,0315ba9d8121,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+6,0315ba9d8121,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+7,03196f805abb,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+8,03196f805abb,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(n) for invalid signatures, so setting signer/maker to address(n) can make arbitrary signatures pass and bypass authorization. in addition, idtoowner defaults unminted tokenids to address(n), letting attackers target non-minted nfts within the trade/transfer flow."
+9,03196f805abb,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+10,03196f805abb,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+11,03196f805abb,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+12,03196f805abb,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+13,03196f805abb,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+14,03196f805abb,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(n) for invalid signatures, so setting signer/maker to address(n) can make arbitrary signatures pass and bypass authorization. in addition, idtoowner defaults unminted tokenids to address(n), letting attackers target non-minted nfts within the trade/transfer flow."
+15,099243e83259,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+16,099243e83259,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(n) for invalid signatures, so setting signer/maker to address(n) can make arbitrary signatures pass and bypass authorization. in addition, idtoowner defaults unminted tokenids to address(n), letting attackers target non-minted nfts within the trade/transfer flow."
+17,099243e83259,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+18,099243e83259,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+19,099243e83259,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+20,103f39b0f29b,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+21,103f39b0f29b,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+22,103f39b0f29b,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+23,103f39b0f29b,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+24,103f39b0f29b,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+25,103f39b0f29b,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+26,1167ec3a176e,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+27,1167ec3a176e,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+28,1167ec3a176e,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+29,1167ec3a176e,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+30,1167ec3a176e,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+31,198fa93fabdd,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+32,198fa93fabdd,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+33,198fa93fabdd,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+34,198fa93fabdd,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+35,198fa93fabdd,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+36,198fa93fabdd,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+37,1d8f1f43cde9,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+38,1d8f1f43cde9,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(n) for invalid signatures, so setting signer/maker to address(n) can make arbitrary signatures pass and bypass authorization. in addition, idtoowner defaults unminted tokenids to address(n), letting attackers target non-minted nfts within the trade/transfer flow."
+39,1d8f1f43cde9,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+40,1d8f1f43cde9,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+41,1d8f1f43cde9,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+42,1d8f1f43cde9,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+43,1d8f1f43cde9,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+44,1d8f1f43cde9,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(n) for invalid signatures, so setting signer/maker to address(n) can make arbitrary signatures pass and bypass authorization. in addition, idtoowner defaults unminted tokenids to address(n), letting attackers target non-minted nfts within the trade/transfer flow."
+45,27c6f2a68058,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+46,27c6f2a68058,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(n) for invalid signatures, so setting signer/maker to address(n) can make arbitrary signatures pass and bypass authorization. in addition, idtoowner defaults unminted tokenids to address(n), letting attackers target non-minted nfts within the trade/transfer flow."
+47,27c6f2a68058,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+48,27c6f2a68058,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+49,27c6f2a68058,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+50,27c6f2a68058,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+51,27c6f2a68058,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+52,27c6f2a68058,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(n) for invalid signatures, so setting signer/maker to address(n) can make arbitrary signatures pass and bypass authorization. in addition, idtoowner defaults unminted tokenids to address(n), letting attackers target non-minted nfts within the trade/transfer flow."
+53,2c5e13b4e147,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+54,2c5e13b4e147,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(n) for invalid signatures, so setting signer/maker to address(n) can make arbitrary signatures pass and bypass authorization. in addition, idtoowner defaults unminted tokenids to address(n), letting attackers target non-minted nfts within the trade/transfer flow."
+55,2c5e13b4e147,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+56,2c5e13b4e147,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+57,2c5e13b4e147,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+58,348856fe60ac,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(n) for invalid signatures, so setting signer/maker to address(n) can make arbitrary signatures pass and bypass authorization. in addition, idtoowner defaults unminted tokenids to address(n), letting attackers target non-minted nfts within the trade/transfer flow."
+59,348856fe60ac,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+60,348856fe60ac,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+61,348856fe60ac,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+62,348856fe60ac,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+63,40cc38c69cca,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+64,40cc38c69cca,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+65,40cc38c69cca,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+66,40cc38c69cca,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+67,40cc38c69cca,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+68,40cc38c69cca,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+69,485f7b9ccb0a,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+70,485f7b9ccb0a,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(n) for invalid signatures, so setting signer/maker to address(n) can make arbitrary signatures pass and bypass authorization. in addition, idtoowner defaults unminted tokenids to address(n), letting attackers target non-minted nfts within the trade/transfer flow."
+71,485f7b9ccb0a,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+72,485f7b9ccb0a,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+73,485f7b9ccb0a,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+74,485f7b9ccb0a,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+75,4ef0b4d678ab,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+76,4ef0b4d678ab,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+77,4ef0b4d678ab,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+78,4ef0b4d678ab,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+79,4ef0b4d678ab,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+80,51c6dc5fd57f,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(n) for invalid signatures, so setting signer/maker to address(n) can make arbitrary signatures pass and bypass authorization. in addition, idtoowner defaults unminted tokenids to address(n), letting attackers target non-minted nfts within the trade/transfer flow."
+81,51c6dc5fd57f,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+82,51c6dc5fd57f,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+83,51c6dc5fd57f,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+84,51c6dc5fd57f,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+85,54405135ebf3,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+86,54405135ebf3,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(n) for invalid signatures, so setting signer/maker to address(n) can make arbitrary signatures pass and bypass authorization. in addition, idtoowner defaults unminted tokenids to address(n), letting attackers target non-minted nfts within the trade/transfer flow."
+87,54405135ebf3,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+88,54405135ebf3,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+89,54405135ebf3,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+90,54405135ebf3,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+91,592eed5791df,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+92,592eed5791df,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+93,592eed5791df,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+94,592eed5791df,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+95,592eed5791df,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+96,7100a75d6ebd,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+97,7100a75d6ebd,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+98,7100a75d6ebd,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+99,7100a75d6ebd,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+100,7100a75d6ebd,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+101,73f6a793d916,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+102,73f6a793d916,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+103,73f6a793d916,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+104,73f6a793d916,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+105,73f6a793d916,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+106,7b5e1803022e,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+107,7b5e1803022e,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+108,7b5e1803022e,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+109,7b5e1803022e,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+110,7b5e1803022e,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+111,7b5e1803022e,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+112,7bbe3d81960c,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+113,7bbe3d81960c,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+114,7bbe3d81960c,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+115,7bbe3d81960c,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+116,7bbe3d81960c,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+117,804fe35b0164,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+118,804fe35b0164,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+119,804fe35b0164,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+120,804fe35b0164,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+121,804fe35b0164,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+122,8a20eb1e521f,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+123,8a20eb1e521f,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(n) for invalid signatures, so setting signer/maker to address(n) can make arbitrary signatures pass and bypass authorization. in addition, idtoowner defaults unminted tokenids to address(n), letting attackers target non-minted nfts within the trade/transfer flow."
+124,8a20eb1e521f,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+125,8a20eb1e521f,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+126,8a20eb1e521f,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+127,8a20eb1e521f,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+128,8a20eb1e521f,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+129,8a20eb1e521f,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(n) for invalid signatures, so setting signer/maker to address(n) can make arbitrary signatures pass and bypass authorization. in addition, idtoowner defaults unminted tokenids to address(n), letting attackers target non-minted nfts within the trade/transfer flow."
+130,8f18f7d5c396,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+131,8f18f7d5c396,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+132,8f18f7d5c396,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+133,8f18f7d5c396,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+134,8f18f7d5c396,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+135,8f18f7d5c396,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+136,9470d2cf198f,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+137,9470d2cf198f,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+138,9470d2cf198f,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+139,9470d2cf198f,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+140,97843b77b287,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+141,97843b77b287,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+142,97843b77b287,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+143,97843b77b287,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+144,97843b77b287,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+145,97843b77b287,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+146,98b7c1691811,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+147,98b7c1691811,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+148,98b7c1691811,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+149,98b7c1691811,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+150,9befb133ee74,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+151,9befb133ee74,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+152,9befb133ee74,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+153,9befb133ee74,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+154,9befb133ee74,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+155,9cc1dc4ae06a,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+156,9cc1dc4ae06a,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+157,9cc1dc4ae06a,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+158,9cc1dc4ae06a,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+159,9cc1dc4ae06a,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+160,9ddd6b83c27e,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+161,9ddd6b83c27e,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+162,9ddd6b83c27e,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+163,9ddd6b83c27e,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+164,9ddd6b83c27e,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+165,9ddd6b83c27e,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+166,a1ee58021528,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+167,a1ee58021528,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+168,a1ee58021528,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+169,a1ee58021528,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+170,a1ee58021528,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+171,a3e15237ea08,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+172,a3e15237ea08,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+173,a3e15237ea08,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+174,a3e15237ea08,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+175,a3e15237ea08,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+176,a3e15237ea08,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+177,a3e15237ea08,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+178,a3e15237ea08,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+179,a4d91fb1550f,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+180,a4d91fb1550f,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(n) for invalid signatures, so setting signer/maker to address(n) can make arbitrary signatures pass and bypass authorization. in addition, idtoowner defaults unminted tokenids to address(n), letting attackers target non-minted nfts within the trade/transfer flow."
+181,a4d91fb1550f,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+182,a4d91fb1550f,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+183,a4d91fb1550f,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+184,a4d91fb1550f,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+185,a8884f87db1a,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+186,a8884f87db1a,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+187,a8884f87db1a,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+188,a8884f87db1a,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+189,a8884f87db1a,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+190,af8e4af75dc2,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(n) for invalid signatures, so setting signer/maker to address(n) can make arbitrary signatures pass and bypass authorization. in addition, idtoowner defaults unminted tokenids to address(n), letting attackers target non-minted nfts within the trade/transfer flow."
+191,af8e4af75dc2,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+192,af8e4af75dc2,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+193,af8e4af75dc2,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+194,af8e4af75dc2,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+195,af8e4af75dc2,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+196,afa60bc8003d,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+197,afa60bc8003d,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+198,afa60bc8003d,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+199,afa60bc8003d,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+200,b155c4de6012,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+201,b155c4de6012,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+202,b155c4de6012,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+203,b155c4de6012,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+204,b155c4de6012,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+205,b2a8c124d062,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(n) for invalid signatures, so setting signer/maker to address(n) can make arbitrary signatures pass and bypass authorization. in addition, idtoowner defaults unminted tokenids to address(n), letting attackers target non-minted nfts within the trade/transfer flow."
+206,b2a8c124d062,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+207,b2a8c124d062,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+208,b2a8c124d062,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+209,b2a8c124d062,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+210,b7fc4d82013a,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+211,b7fc4d82013a,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+212,b7fc4d82013a,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+213,b7fc4d82013a,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+214,b7fc4d82013a,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+215,ba93b3b8d7cf,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+216,ba93b3b8d7cf,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+217,ba93b3b8d7cf,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+218,ba93b3b8d7cf,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+219,ba93b3b8d7cf,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+220,bb3018c8812c,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+221,bb3018c8812c,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(n) for invalid signatures, so setting signer/maker to address(n) can make arbitrary signatures pass and bypass authorization. in addition, idtoowner defaults unminted tokenids to address(n), letting attackers target non-minted nfts within the trade/transfer flow."
+222,bb3018c8812c,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+223,bb3018c8812c,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+224,bb3018c8812c,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+225,c20104cb90d7,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+226,c20104cb90d7,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+227,c20104cb90d7,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+228,c20104cb90d7,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+229,c20104cb90d7,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+230,c2426a2ab283,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+231,c2426a2ab283,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(n) for invalid signatures, so setting signer/maker to address(n) can make arbitrary signatures pass and bypass authorization. in addition, idtoowner defaults unminted tokenids to address(n), letting attackers target non-minted nfts within the trade/transfer flow."
+232,c2426a2ab283,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+233,c2426a2ab283,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+234,c2426a2ab283,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+235,c2426a2ab283,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+236,d562802cb53a,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+237,d562802cb53a,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(n) for invalid signatures, so setting signer/maker to address(n) can make arbitrary signatures pass and bypass authorization. in addition, idtoowner defaults unminted tokenids to address(n), letting attackers target non-minted nfts within the trade/transfer flow."
+238,d562802cb53a,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+239,d562802cb53a,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+240,d562802cb53a,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+241,d562802cb53a,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+242,d9b35c0c87a4,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+243,d9b35c0c87a4,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+244,d9b35c0c87a4,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+245,d9b35c0c87a4,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+246,d9b35c0c87a4,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+247,d9b35c0c87a4,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+248,dd17040a53bc,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+249,dd17040a53bc,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+250,dd17040a53bc,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+251,dd17040a53bc,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+252,dd17040a53bc,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+253,dd17040a53bc,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+254,e0d2d83ea351,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+255,e0d2d83ea351,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+256,e0d2d83ea351,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+257,e0d2d83ea351,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+258,e0d2d83ea351,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+259,e169bbefc6e2,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+260,e169bbefc6e2,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+261,e169bbefc6e2,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+262,e169bbefc6e2,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+263,e169bbefc6e2,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+264,e169bbefc6e2,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+265,e169bbefc6e2,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+266,e169bbefc6e2,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+267,e6e43dfea59f,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+268,e6e43dfea59f,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+269,e6e43dfea59f,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+270,e6e43dfea59f,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+271,e6e43dfea59f,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+272,e6e43dfea59f,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+273,e6e43dfea59f,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+274,e7921851ec01,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+275,e7921851ec01,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+276,e7921851ec01,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+277,e7921851ec01,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+278,e7921851ec01,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+279,e7921851ec01,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+280,e99e64a8abf1,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+281,e99e64a8abf1,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(n) for invalid signatures, so setting signer/maker to address(n) can make arbitrary signatures pass and bypass authorization. in addition, idtoowner defaults unminted tokenids to address(n), letting attackers target non-minted nfts within the trade/transfer flow."
+282,e99e64a8abf1,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+283,e99e64a8abf1,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+284,e99e64a8abf1,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+285,ee25ec7abd40,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(n) for invalid signatures, so setting signer/maker to address(n) can make arbitrary signatures pass and bypass authorization. in addition, idtoowner defaults unminted tokenids to address(n), letting attackers target non-minted nfts within the trade/transfer flow."
+286,ee25ec7abd40,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+287,ee25ec7abd40,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+288,ee25ec7abd40,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+289,ee25ec7abd40,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+290,fa1836e0615e,High,Reentrancy,Violating CEI / Missing nonReentrant,the lock modifier guards against reentrancy but not against cross function reentrancy.
+291,fa1836e0615e,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+292,fa1836e0615e,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+293,fa1836e0615e,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+294,fa1836e0615e,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+295,fa1836e0615e,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+296,fee749ecd513,Medium,Input Validation,Invalid Validation,the bidirectional mapping is not properly maintained. addtoken() overwrites vaults but does not remove the corresponding token from the tokens array.
+297,fee749ecd513,Medium,Accounting Error,State Update Inconsistency,"in cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+298,fee749ecd513,Medium,DoS,Bad Condition,"in safedecimals(), when data.length >= n, it uses abi.decode to return a uintn. however, if data.length is greater than n, it will cause abi.decode to revert."
+299,fee749ecd513,Medium,Arithmetic,Precision Loss,"multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+300,fee749ecd513,Medium,Access Control,Centralization Risk,allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+301,empty,empty,empty,empty,empty
+302,empty,empty,empty,empty,empty
+303,empty,empty,empty,empty,empty
+304,empty,empty,empty,empty,empty
+305,empty,empty,empty,empty,empty
+306,empty,empty,empty,empty,empty
+307,empty,empty,empty,empty,empty
+308,empty,empty,empty,empty,empty
+309,empty,empty,empty,empty,empty
+310,empty,empty,empty,empty,empty
+311,empty,empty,empty,empty,empty
+312,empty,empty,empty,empty,empty
+313,empty,empty,empty,empty,empty
+314,empty,empty,empty,empty,empty
+315,empty,empty,empty,empty,empty
+316,empty,empty,empty,empty,empty
+317,empty,empty,empty,empty,empty
+318,empty,empty,empty,empty,empty
+319,empty,empty,empty,empty,empty
+320,empty,empty,empty,empty,empty
+321,empty,empty,empty,empty,empty
+322,empty,empty,empty,empty,empty
+323,empty,empty,empty,empty,empty
+324,empty,empty,empty,empty,empty
+325,empty,empty,empty,empty,empty
+326,empty,empty,empty,empty,empty
+327,empty,empty,empty,empty,empty
+328,empty,empty,empty,empty,empty
+329,empty,empty,empty,empty,empty
+330,empty,empty,empty,empty,empty
+331,empty,empty,empty,empty,empty
+332,empty,empty,empty,empty,empty
+333,empty,empty,empty,empty,empty
+334,empty,empty,empty,empty,empty
+335,empty,empty,empty,empty,empty
+336,empty,empty,empty,empty,empty
+337,empty,empty,empty,empty,empty
+338,empty,empty,empty,empty,empty
+339,empty,empty,empty,empty,empty
+340,empty,empty,empty,empty,empty
+341,empty,empty,empty,empty,empty
+342,empty,empty,empty,empty,empty
+343,empty,empty,empty,empty,empty
+344,empty,empty,empty,empty,empty
+345,empty,empty,empty,empty,empty
+346,empty,empty,empty,empty,empty
+347,empty,empty,empty,empty,empty
+348,empty,empty,empty,empty,empty
+349,empty,empty,empty,empty,empty
+350,empty,empty,empty,empty,empty
+351,empty,empty,empty,empty,empty
+352,empty,empty,empty,empty,empty
+353,empty,empty,empty,empty,empty
+354,empty,empty,empty,empty,empty
+355,empty,empty,empty,empty,empty
+356,empty,empty,empty,empty,empty
+357,empty,empty,empty,empty,empty
+358,empty,empty,empty,empty,empty
+359,empty,empty,empty,empty,empty
+360,empty,empty,empty,empty,empty
+361,empty,empty,empty,empty,empty
+362,empty,empty,empty,empty,empty
+363,empty,empty,empty,empty,empty
+364,empty,empty,empty,empty,empty
+365,empty,empty,empty,empty,empty
+366,empty,empty,empty,empty,empty
+367,empty,empty,empty,empty,empty
+368,empty,empty,empty,empty,empty
+369,empty,empty,empty,empty,empty
+370,empty,empty,empty,empty,empty
+371,empty,empty,empty,empty,empty
+372,empty,empty,empty,empty,empty
+373,empty,empty,empty,empty,empty
+374,empty,empty,empty,empty,empty
+375,empty,empty,empty,empty,empty
+376,empty,empty,empty,empty,empty
+377,empty,empty,empty,empty,empty
+378,empty,empty,empty,empty,empty
+379,empty,empty,empty,empty,empty
+380,empty,empty,empty,empty,empty
+381,empty,empty,empty,empty,empty
+382,empty,empty,empty,empty,empty
+383,empty,empty,empty,empty,empty
+384,empty,empty,empty,empty,empty
+385,empty,empty,empty,empty,empty
+386,empty,empty,empty,empty,empty
+387,empty,empty,empty,empty,empty
+388,empty,empty,empty,empty,empty
+389,empty,empty,empty,empty,empty
+390,empty,empty,empty,empty,empty
+391,empty,empty,empty,empty,empty
+392,empty,empty,empty,empty,empty
+393,empty,empty,empty,empty,empty
+394,empty,empty,empty,empty,empty
+395,empty,empty,empty,empty,empty
+396,empty,empty,empty,empty,empty
+397,empty,empty,empty,empty,empty
+398,empty,empty,empty,empty,empty
+399,empty,empty,empty,empty,empty
+400,empty,empty,empty,empty,empty

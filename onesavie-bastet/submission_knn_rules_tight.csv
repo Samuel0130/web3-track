@@ -1,0 +1,402 @@
+Property,repo_path,severity,tag,subtag,description
+1,0315ba9d8121,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+2,0315ba9d8121,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+3,0315ba9d8121,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+4,0315ba9d8121,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+5,0315ba9d8121,Medium,Arithmetic,Integer Overflow,Arithmetic in unchecked block bypasses Solidity 0.8+ overflow protection. Ensure values are guaranteed to be within safe bounds.
+6,0315ba9d8121,High,Governance,Timelock Bypass,Critical governance function lacks timelock delay. Compromised admin keys can immediately execute damaging changes without community response time.
+7,03196f805abb,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+8,03196f805abb,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+9,03196f805abb,High,Oracle,Price Manipulation,Spot price derived from DEX pool reserves or current state. This is trivially manipulable via flash loans within a single transaction.
+10,03196f805abb,Medium,ERC20,Fee-on-Transfer,Token transfer to contract without before/after balance check. Fee-on-transfer tokens will cause accounting discrepancy between recorded and actual amounts.
+11,03196f805abb,Medium,Arithmetic,Precision Loss,"At the early stage of the deployed DAO, if the token supply is low, the calculation settings.token.totalSupply() * settings.quorumThresholdBps) / 10_000 inside function quorum() may return 0, causing proposal.quorumVotes to be set to 0."
+12,03196f805abb,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+13,03196f805abb,Medium,Logic Error,State Inconsistency,Storage deletion detected. Verify that all related state variables and mappings are consistently updated to prevent stale references and accounting errors.
+14,03196f805abb,Medium,Accounting Error,Balance Inconsistency,Contract relies on its own token balance for accounting. Direct token transfers (donations) or rebasing can manipulate the balance and break internal accounting.
+15,099243e83259,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+16,099243e83259,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+17,099243e83259,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+18,099243e83259,High,Oracle,Price Manipulation,Spot price derived from DEX pool reserves or current state. This is trivially manipulable via flash loans within a single transaction.
+19,099243e83259,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+20,103f39b0f29b,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+21,103f39b0f29b,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+22,103f39b0f29b,Medium,ERC20,Fee-on-Transfer,Token transfer to contract without before/after balance check. Fee-on-transfer tokens will cause accounting discrepancy between recorded and actual amounts.
+23,103f39b0f29b,Medium,Arithmetic,Integer Overflow,Arithmetic in unchecked block bypasses Solidity 0.8+ overflow protection. Ensure values are guaranteed to be within safe bounds.
+24,103f39b0f29b,Medium,Input Validation,Missing Zero Address Check,Setter function accepts address parameter without zero-address validation. Setting critical addresses to address(0) can permanently brick the contract.
+25,103f39b0f29b,High,Governance,Timelock Bypass,Critical governance function lacks timelock delay. Compromised admin keys can immediately execute damaging changes without community response time.
+26,1167ec3a176e,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+27,1167ec3a176e,Medium,ERC20,Approval Issue,ERC20 approve called without first resetting to zero. The known approve race condition allows a spender to use both old and new allowance.
+28,1167ec3a176e,Medium,Input Validation,Missing Zero Address Check,Setter function accepts address parameter without zero-address validation. Setting critical addresses to address(0) can permanently brick the contract.
+29,1167ec3a176e,Medium,Logic Error,State Inconsistency,Storage deletion detected. Verify that all related state variables and mappings are consistently updated to prevent stale references and accounting errors.
+30,1167ec3a176e,Medium,Logic Error,Incorrect Initialization,"Constructor in upgradeable contract sets state in implementation, not proxy. Use initializer function instead of constructor for proxy-compatible initialization."
+31,1167ec3a176e,Medium,Accounting Error,Balance Inconsistency,Contract relies on its own token balance for accounting. Direct token transfers (donations) or rebasing can manipulate the balance and break internal accounting.
+32,1167ec3a176e,High,Logic error,Bad Condition,"The final check in deltaHedgeAmount lacks validation of the sign for tokensToSwap, resulting in negative amounts being incorrectly reversed to positive numbers when close to the position. This erroneous hedging direction can be maliciously exploited to manipulate the vault's positions."
+33,1167ec3a176e,Medium,ERC4626,Inflation Attack,Malicious users can exploit the new Smilee vault by using donations to execute a classic first depositor/ERC4626 inflation attack.
+34,198fa93fabdd,Medium,Arithmetic,Integer Overflow,Arithmetic in unchecked block bypasses Solidity 0.8+ overflow protection. Ensure values are guaranteed to be within safe bounds.
+35,198fa93fabdd,Medium,Input Validation,Missing Zero Address Check,Setter function accepts address parameter without zero-address validation. Setting critical addresses to address(0) can permanently brick the contract.
+36,198fa93fabdd,High,Governance,Flash Loan Governance,Governance voting power derived from current balance instead of historical snapshots. Flash loans can temporarily inflate voting power to pass malicious proposals.
+37,198fa93fabdd,Medium,Logic Error,State Inconsistency,Storage deletion detected. Verify that all related state variables and mappings are consistently updated to prevent stale references and accounting errors.
+38,198fa93fabdd,Medium,Logic Error,Incorrect Initialization,"Constructor in upgradeable contract sets state in implementation, not proxy. Use initializer function instead of constructor for proxy-compatible initialization."
+39,198fa93fabdd,Medium,Accounting Error,Balance Inconsistency,Contract relies on its own token balance for accounting. Direct token transfers (donations) or rebasing can manipulate the balance and break internal accounting.
+40,1d8f1f43cde9,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+41,1d8f1f43cde9,Medium,ERC20,Fee-on-Transfer,Token transfer to contract without before/after balance check. Fee-on-transfer tokens will cause accounting discrepancy between recorded and actual amounts.
+42,1d8f1f43cde9,Medium,Arithmetic,Precision Loss,"reward and timeDelta are too small while totalSupply is too large, causing the multiplication/division result to round to zero."
+43,1d8f1f43cde9,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+44,1d8f1f43cde9,Medium,Logic Error,State Inconsistency,Storage deletion detected. Verify that all related state variables and mappings are consistently updated to prevent stale references and accounting errors.
+45,1d8f1f43cde9,Medium,Logic Error,Incorrect Initialization,"Constructor in upgradeable contract sets state in implementation, not proxy. Use initializer function instead of constructor for proxy-compatible initialization."
+46,1d8f1f43cde9,Medium,Accounting Error,Balance Inconsistency,Contract relies on its own token balance for accounting. Direct token transfers (donations) or rebasing can manipulate the balance and break internal accounting.
+47,27c6f2a68058,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+48,27c6f2a68058,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+49,27c6f2a68058,Medium,ERC20,Approval Issue,ERC20 approve called without first resetting to zero. The known approve race condition allows a spender to use both old and new allowance.
+50,27c6f2a68058,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+51,27c6f2a68058,Medium,Arithmetic,Integer Overflow,Arithmetic in unchecked block bypasses Solidity 0.8+ overflow protection. Ensure values are guaranteed to be within safe bounds.
+52,27c6f2a68058,Medium,Logic Error,State Inconsistency,Storage deletion detected. Verify that all related state variables and mappings are consistently updated to prevent stale references and accounting errors.
+53,27c6f2a68058,Medium,Logic Error,Incorrect Initialization,"Constructor in upgradeable contract sets state in implementation, not proxy. Use initializer function instead of constructor for proxy-compatible initialization."
+54,2c5e13b4e147,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+55,2c5e13b4e147,High,"Input Validation, Liquidation",Invalid Validation,"The same vault can be added to both the general and Kerosene lists, causing its collateral value to be double-counted, which inflates the collateral ratio and enables borrowers to take on excessive debt."
+56,2c5e13b4e147,High,"Liquidation, Logic Error",Cannot partial liquidations,"Partial liquidations cannot be performed and prevents liquidators from liquidating DYAD minted by whales that hold huge positions in the system. Since the liquidations cannot be performed unless the liquidator can match up to the collateral deposited and DYAD minted by the whale, the system will be undercollaterized causing bad debt to accrue."
+57,2c5e13b4e147,High,DoS,Front Run,Attacker can frontrun a deposit request with amount 0 to block the withdraw reqeust
+58,2c5e13b4e147,High,"DoS, Input Validation",Invalid Validation,"An attacker can grief any token ID by depositing a dust amount in the same block, triggering the DepositedInSameBlock check and causing a denial-of-service on withdrawals."
+59,348856fe60ac,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+60,348856fe60ac,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+61,348856fe60ac,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+62,348856fe60ac,Medium,Logic Error,State Inconsistency,Storage deletion detected. Verify that all related state variables and mappings are consistently updated to prevent stale references and accounting errors.
+63,348856fe60ac,Medium,Logic Error,Incorrect Initialization,"Constructor in upgradeable contract sets state in implementation, not proxy. Use initializer function instead of constructor for proxy-compatible initialization."
+64,348856fe60ac,Medium,Accounting Error,Balance Inconsistency,Contract relies on its own token balance for accounting. Direct token transfers (donations) or rebasing can manipulate the balance and break internal accounting.
+65,40cc38c69cca,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+66,40cc38c69cca,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+67,40cc38c69cca,Medium,ERC20,Fee-on-Transfer,Token transfer to contract without before/after balance check. Fee-on-transfer tokens will cause accounting discrepancy between recorded and actual amounts.
+68,40cc38c69cca,High,Governance,Flash Loan Governance,Governance voting power derived from current balance instead of historical snapshots. Flash loans can temporarily inflate voting power to pass malicious proposals.
+69,40cc38c69cca,Medium,Logic Error,Incorrect Initialization,"Constructor in upgradeable contract sets state in implementation, not proxy. Use initializer function instead of constructor for proxy-compatible initialization."
+70,40cc38c69cca,High,"Arithmetic, ERC721, Governance",Incorrect Parameter,"_afterTokenTransfer incorrectly transfers voting units between ""user addresses"" instead of ""delegated addresses,"" causing an underflow in the unchecked block of _moveDelegates that grants accounts maximum voting power."
+71,485f7b9ccb0a,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+72,485f7b9ccb0a,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+73,485f7b9ccb0a,High,Oracle,Price Manipulation,Spot price derived from DEX pool reserves or current state. This is trivially manipulable via flash loans within a single transaction.
+74,485f7b9ccb0a,Medium,Arithmetic,Precision Loss,"invariant() performs division before multiplication when executing FullMath.mulDiv(), leading to data being truncated when dealing with low-precision decimal tokens. This allows attackers to extract assets while still satisfying the invariant condition."
+75,485f7b9ccb0a,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+76,485f7b9ccb0a,Medium,Logic Error,State Inconsistency,Storage deletion detected. Verify that all related state variables and mappings are consistently updated to prevent stale references and accounting errors.
+77,4ef0b4d678ab,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+78,4ef0b4d678ab,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+79,4ef0b4d678ab,Medium,Logic Error,State Inconsistency,Storage deletion detected. Verify that all related state variables and mappings are consistently updated to prevent stale references and accounting errors.
+80,4ef0b4d678ab,Medium,Accounting Error,Balance Inconsistency,Contract relies on its own token balance for accounting. Direct token transfers (donations) or rebasing can manipulate the balance and break internal accounting.
+81,4ef0b4d678ab,High,"Logic Error, Rebalance",Incorrect Parameter,"In the rebalance() function of Timeswap V2, when a user executes TimeswapV2PoolRebalance.GivenLong1, the contract mistakenly uses pool.long0Balance as the calculation parameter, whereas it should be pool.long1Balance."
+82,4ef0b4d678ab,High,ERC1155,Reward Manipulation,"In ERC1155, using totalSupply() + 1 as the new tokenId may lead to duplication, which can result in incorrect asset allocation."
+83,51c6dc5fd57f,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+84,51c6dc5fd57f,Medium,ERC20,Approval Issue,ERC20 approve called without first resetting to zero. The known approve race condition allows a spender to use both old and new allowance.
+85,51c6dc5fd57f,Medium,Arithmetic,Precision Loss,"The precision is lost in moving average calculations as the difference is calculated separately and added each time, while it typically can be small enough to lose precision in the division involved."
+86,51c6dc5fd57f,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+87,51c6dc5fd57f,Medium,Arithmetic,Integer Overflow,Arithmetic in unchecked block bypasses Solidity 0.8+ overflow protection. Ensure values are guaranteed to be within safe bounds.
+88,54405135ebf3,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+89,54405135ebf3,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+90,54405135ebf3,Medium,ERC20,Fee-on-Transfer,Token transfer to contract without before/after balance check. Fee-on-transfer tokens will cause accounting discrepancy between recorded and actual amounts.
+91,54405135ebf3,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+92,54405135ebf3,Medium,Arithmetic,Integer Overflow,Arithmetic in unchecked block bypasses Solidity 0.8+ overflow protection. Ensure values are guaranteed to be within safe bounds.
+93,54405135ebf3,Medium,Logic Error,State Inconsistency,Storage deletion detected. Verify that all related state variables and mappings are consistently updated to prevent stale references and accounting errors.
+94,592eed5791df,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+95,592eed5791df,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+96,592eed5791df,Medium,ERC20,Approval Issue,ERC20 approve called without first resetting to zero. The known approve race condition allows a spender to use both old and new allowance.
+97,592eed5791df,Medium,Logic Error,State Inconsistency,Storage deletion detected. Verify that all related state variables and mappings are consistently updated to prevent stale references and accounting errors.
+98,592eed5791df,Medium,Logic Error,Incorrect Initialization,"Constructor in upgradeable contract sets state in implementation, not proxy. Use initializer function instead of constructor for proxy-compatible initialization."
+99,7100a75d6ebd,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+100,7100a75d6ebd,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+101,7100a75d6ebd,Medium,ERC20,Approval Issue,ERC20 approve called without first resetting to zero. The known approve race condition allows a spender to use both old and new allowance.
+102,7100a75d6ebd,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+103,7100a75d6ebd,Medium,Arithmetic,Integer Overflow,Arithmetic in unchecked block bypasses Solidity 0.8+ overflow protection. Ensure values are guaranteed to be within safe bounds.
+104,73f6a793d916,High,Reentrancy,Cross-function Reentrancy,"The repayLoan() function in the Treasury module calculates the repaid amount by comparing the Treasury’s token balance before and after safeTransferFrom(). If a malicious actor can exploit a cross-contract hook (e.g., protocol revenue payout or ERC777 tokensToSend behavior) during the transfer call to send additional tokens to the Treasury, the contract mistakenly attributes those tokens as loan repayment, reducing the attacker's debt unfairly."
+105,73f6a793d916,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+106,73f6a793d916,Medium,ERC20,Approval Issue,ERC20 approve called without first resetting to zero. The known approve race condition allows a spender to use both old and new allowance.
+107,73f6a793d916,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+108,73f6a793d916,Medium,Input Validation,Missing Zero Address Check,Setter function accepts address parameter without zero-address validation. Setting critical addresses to address(0) can permanently brick the contract.
+109,7b5e1803022e,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+110,7b5e1803022e,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+111,7b5e1803022e,Medium,DoS,Revert DoS,"Required transfer or send in critical execution path. If recipient is a contract that reverts, the entire function is permanently blocked."
+112,7b5e1803022e,High,Oracle,Price Manipulation,Spot price derived from DEX pool reserves or current state. This is trivially manipulable via flash loans within a single transaction.
+113,7b5e1803022e,Medium,ERC20,Fee-on-Transfer,Token transfer to contract without before/after balance check. Fee-on-transfer tokens will cause accounting discrepancy between recorded and actual amounts.
+114,7b5e1803022e,Medium,Arithmetic,Precision Loss,"invariant() performs division before multiplication when executing FullMath.mulDiv(), leading to data being truncated when dealing with low-precision decimal tokens. This allows attackers to extract assets while still satisfying the invariant condition."
+115,7bbe3d81960c,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+116,7bbe3d81960c,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+117,7bbe3d81960c,Medium,Arithmetic,Integer Overflow,Arithmetic in unchecked block bypasses Solidity 0.8+ overflow protection. Ensure values are guaranteed to be within safe bounds.
+118,7bbe3d81960c,Medium,Input Validation,Missing Zero Address Check,Setter function accepts address parameter without zero-address validation. Setting critical addresses to address(0) can permanently brick the contract.
+119,804fe35b0164,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+120,804fe35b0164,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+121,804fe35b0164,Medium,Logic Error,Incorrect Initialization,"Constructor in upgradeable contract sets state in implementation, not proxy. Use initializer function instead of constructor for proxy-compatible initialization."
+122,804fe35b0164,High,Input Validation,Invalid Validation,"SignatureQueue.validateOrder checks signatures using Consensus.checkSignatures.
+But this doesn't check duplication of signers, so malicious attacker can bypass threshold checking."
+123,804fe35b0164,High,Accounting Error,State Update Inconsistency,"The RedeemQueue batches exclude shares when processing critical timestamps, while the eligibility check still allows claims for that timestamp. This leads to inconsistencies between batch records and claim eligibility, resulting in the premature consumption of shares by legitimate users."
+124,8a20eb1e521f,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+125,8a20eb1e521f,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+126,8a20eb1e521f,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+127,8a20eb1e521f,High,Oracle,Price Manipulation,Spot price derived from DEX pool reserves or current state. This is trivially manipulable via flash loans within a single transaction.
+128,8a20eb1e521f,Medium,Arithmetic,Precision Loss,Division before multiplication causes precision loss in Solidity integer arithmetic. Multiplication should be performed first to preserve precision.
+129,8a20eb1e521f,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+130,8a20eb1e521f,Medium,Arithmetic,Integer Overflow,Arithmetic in unchecked block bypasses Solidity 0.8+ overflow protection. Ensure values are guaranteed to be within safe bounds.
+131,8f18f7d5c396,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+132,8f18f7d5c396,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+133,8f18f7d5c396,Medium,Logic Error,State Inconsistency,Storage deletion detected. Verify that all related state variables and mappings are consistently updated to prevent stale references and accounting errors.
+134,8f18f7d5c396,Medium,Accounting Error,Balance Inconsistency,Contract relies on its own token balance for accounting. Direct token transfers (donations) or rebasing can manipulate the balance and break internal accounting.
+135,8f18f7d5c396,High,ERC20,Missing Return Check,Unsafe usage of ERC20 transfer and transferFrom
+136,8f18f7d5c396,High,Governance,Bypass Mechanism,"In the VotingEscrow system, delegators can delegate their locked voting power to another address. However, the contract design allows accounts that are on the blocklist to immediately undelegate after calling forceUndelegate(), and this process resets locked_.end to the current account's lock expiration time. Malicious users can exploit this by controlling the relationship between the delegator and the delegatee, intentionally triggering self-blocking when they want to unlock early, thus forcing the undelegation and bypassing the original commitment restrictions that should last until the end of the locking period. This allows them to redeem tokens early and repeat the process."
+137,9470d2cf198f,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+138,9470d2cf198f,Medium,Input Validation,Missing Zero Address Check,Setter function accepts address parameter without zero-address validation. Setting critical addresses to address(0) can permanently brick the contract.
+139,9470d2cf198f,Medium,Logic Error,Incorrect Initialization,"Constructor in upgradeable contract sets state in implementation, not proxy. Use initializer function instead of constructor for proxy-compatible initialization."
+140,9470d2cf198f,High,"Cross-Chain, Replay Attack",State Update Inconsistency,"The lack of chain ID verification and final owner protection allows the removeOwnerAtIndex call to be replayed and executed on different chains, mistakenly removing different owners at the specified index, and even potentially removing the only owner."
+141,97843b77b287,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+142,97843b77b287,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+143,97843b77b287,Medium,ERC20,Fee-on-Transfer,Token transfer to contract without before/after balance check. Fee-on-transfer tokens will cause accounting discrepancy between recorded and actual amounts.
+144,97843b77b287,Medium,ERC20,Approval Issue,ERC20 approve called without first resetting to zero. The known approve race condition allows a spender to use both old and new allowance.
+145,97843b77b287,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+146,97843b77b287,Medium,Logic Error,Incorrect Initialization,"Constructor in upgradeable contract sets state in implementation, not proxy. Use initializer function instead of constructor for proxy-compatible initialization."
+147,98b7c1691811,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+148,98b7c1691811,High,Accounting Error,Incorrect Parameter,"When updating the vault assets, the entire strategy balance was mistakenly used as the decrement instead of just the portion exceeding the limit, leading to incorrect asset records and distorting the share allocation."
+149,98b7c1691811,High,Input Validation,"Duplicate Value, Invalid Validation","Lack of checks for duplicate token additions, allowing the same token to be added multiple times to the same or different vaults."
+150,98b7c1691811,High,MEV,Price Manipulation / Arbitrage opportunity,"When withdrawing from the Vault, if liquidity is insufficient, funds are pulled from the Controller. The Controller does not verify successful withdrawals, so if all strategies combined cannot cover the withdrawal, the function continues without reverting."
+151,9befb133ee74,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+152,9befb133ee74,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+153,9befb133ee74,Medium,ERC20,Fee-on-Transfer,Token transfer to contract without before/after balance check. Fee-on-transfer tokens will cause accounting discrepancy between recorded and actual amounts.
+154,9befb133ee74,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+155,9befb133ee74,Medium,Accounting Error,Balance Inconsistency,Contract relies on its own token balance for accounting. Direct token transfers (donations) or rebasing can manipulate the balance and break internal accounting.
+156,9cc1dc4ae06a,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+157,9cc1dc4ae06a,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+158,9cc1dc4ae06a,Medium,ERC20,Fee-on-Transfer,Token transfer to contract without before/after balance check. Fee-on-transfer tokens will cause accounting discrepancy between recorded and actual amounts.
+159,9cc1dc4ae06a,Medium,Logic Error,Incorrect Initialization,"Constructor in upgradeable contract sets state in implementation, not proxy. Use initializer function instead of constructor for proxy-compatible initialization."
+160,9cc1dc4ae06a,Medium,Accounting Error,Balance Inconsistency,Contract relies on its own token balance for accounting. Direct token transfers (donations) or rebasing can manipulate the balance and break internal accounting.
+161,9ddd6b83c27e,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+162,9ddd6b83c27e,Medium,ERC20,Approval Issue,ERC20 approve called without first resetting to zero. The known approve race condition allows a spender to use both old and new allowance.
+163,9ddd6b83c27e,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+164,9ddd6b83c27e,Medium,Arithmetic,Integer Overflow,Arithmetic in unchecked block bypasses Solidity 0.8+ overflow protection. Ensure values are guaranteed to be within safe bounds.
+165,9ddd6b83c27e,Medium,Input Validation,Missing Zero Address Check,Setter function accepts address parameter without zero-address validation. Setting critical addresses to address(0) can permanently brick the contract.
+166,9ddd6b83c27e,High,Liquidation,Incorrect Liquidation,"Liquidation function detected. Verify health factor calculation, liquidation thresholds, incentive structures, and that partial liquidation is handled correctly."
+167,9ddd6b83c27e,Medium,Logic Error,Incorrect Initialization,"Constructor in upgradeable contract sets state in implementation, not proxy. Use initializer function instead of constructor for proxy-compatible initialization."
+168,a1ee58021528,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+169,a1ee58021528,High,ERC4626,"Not EIP Compliant, Rounding Error","AutoPxGlp and AutoPxGmx are not compliant with ERC4626 standard, previewWithdraw should round up."
+170,a1ee58021528,High,ERC4626,Inflation Attack,"The Vault's first deposit lacks a minimum amount or fixed shares mechanism, allowing the first depositor to use a very small number of shares to increase the share price after additional assets are transferred in. By using the rounding down formula, subsequent depositors may receive very few shares, ultimately allowing the first depositor to siphon off the principal from other depositors."
+171,a1ee58021528,High,Slippage,Invalid Slippage Control / Missing slippage check,"The slippage protection threshold was incorrectly based on the OP-to-USD/ETH price instead of the actual alUSD/alETH trading pair price, resulting in an inaccurate minimum trade size threshold and exposure to sandwich attacks."
+172,a1ee58021528,Medium,"DoS, Arithmetic",Incorrect Formula,"_calculateMaxBorrowCollateral subtracts unutilizedLeveragePercentage when calculating the maximum borrow collateral limit, causing an underflow and revert, which prevents the repay function from executing and subsequently triggers token liquidation."
+173,a1ee58021528,Medium,Accounting Error,State Update Inconsistency,"During initialization, there was no check to verify whether lpToken0 or lpToken1 was the same as output, which caused the trading fees accumulated during liquidity removal to be incorrectly counted toward the liquidity position and re-added. This resulted in LP rewards and fee distribution states being inconsistent with the actual assets."
+174,a3e15237ea08,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+175,a3e15237ea08,Medium,ERC20,Fee-on-Transfer,Token transfer to contract without before/after balance check. Fee-on-transfer tokens will cause accounting discrepancy between recorded and actual amounts.
+176,a3e15237ea08,Medium,Arithmetic,Precision Loss,Division before multiplication causes precision loss in Solidity integer arithmetic. Multiplication should be performed first to preserve precision.
+177,a3e15237ea08,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+178,a3e15237ea08,Medium,Logic Error,Incorrect Initialization,"Constructor in upgradeable contract sets state in implementation, not proxy. Use initializer function instead of constructor for proxy-compatible initialization."
+179,a3e15237ea08,Medium,Accounting Error,Balance Inconsistency,Contract relies on its own token balance for accounting. Direct token transfers (donations) or rebasing can manipulate the balance and break internal accounting.
+180,a3e15237ea08,Medium,Upgradeable,Diamond,"If the governor key is leaked, an attacker can frontrun the execution with a malicious _calldata after the notice period, bypassing the intended upgrade protection. Without early detection of key leakage, the system cannot prevent malicious upgrades."
+181,a4d91fb1550f,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+182,a4d91fb1550f,Medium,Logic Error,Incorrect Initialization,"Constructor in upgradeable contract sets state in implementation, not proxy. Use initializer function instead of constructor for proxy-compatible initialization."
+183,a4d91fb1550f,Medium,Accounting Error,Balance Inconsistency,Contract relies on its own token balance for accounting. Direct token transfers (donations) or rebasing can manipulate the balance and break internal accounting.
+184,a4d91fb1550f,High,Accounting Error,Share Calculation Error,"First-depositor vulnerability: when totalSupply is zero, attacker can deposit minimal amount, then donate tokens to inflate share price, causing subsequent depositors to lose funds."
+185,a4d91fb1550f,High,Accounting Error,Incorrect Parameter,"When updating the vault assets, the entire strategy balance was mistakenly used as the decrement instead of just the portion exceeding the limit, leading to incorrect asset records and distorting the share allocation."
+186,a4d91fb1550f,High,Input Validation,"Duplicate Value, Invalid Validation","Lack of checks for duplicate token additions, allowing the same token to be added multiple times to the same or different vaults."
+187,a8884f87db1a,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+188,a8884f87db1a,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+189,a8884f87db1a,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+190,a8884f87db1a,High,Upgradeable,Misuse of Dependency,"Using the wrong version of the Ownable library leads to the owner not being set correctly, causing all onlyOwner functions to operate improperly."
+191,a8884f87db1a,High,Accounting Error,State Update Inconsistency,"The unstake() function calculates the shares to be removed using the old exchange rate before updating it, resulting in an overburn of shares and causing users to lose a portion of their rewards."
+192,af8e4af75dc2,Medium,ERC20,Approval Issue,ERC20 approve called without first resetting to zero. The known approve race condition allows a spender to use both old and new allowance.
+193,af8e4af75dc2,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+194,af8e4af75dc2,Medium,Arithmetic,Integer Overflow,Arithmetic in unchecked block bypasses Solidity 0.8+ overflow protection. Ensure values are guaranteed to be within safe bounds.
+195,af8e4af75dc2,High,Governance,Flash Loan Governance,Governance voting power derived from current balance instead of historical snapshots. Flash loans can temporarily inflate voting power to pass malicious proposals.
+196,af8e4af75dc2,Medium,Logic Error,Incorrect Initialization,"Constructor in upgradeable contract sets state in implementation, not proxy. Use initializer function instead of constructor for proxy-compatible initialization."
+197,af8e4af75dc2,Medium,Accounting Error,Balance Inconsistency,Contract relies on its own token balance for accounting. Direct token transfers (donations) or rebasing can manipulate the balance and break internal accounting.
+198,afa60bc8003d,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+199,afa60bc8003d,Medium,Input Validation,Missing Zero Address Check,Setter function accepts address parameter without zero-address validation. Setting critical addresses to address(0) can permanently brick the contract.
+200,afa60bc8003d,Medium,Input Validation,Missing Boundary Check,Setter function accepts numeric parameter without boundary validation. Extreme values can break protocol invariants or cause arithmetic issues.
+201,afa60bc8003d,High,"Input Validation, Liquidation",Invalid Validation,"The same vault can be added to both the general and Kerosene lists, causing its collateral value to be double-counted, which inflates the collateral ratio and enables borrowers to take on excessive debt."
+202,b155c4de6012,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+203,b155c4de6012,Medium,ERC20,Fee-on-Transfer,Token transfer to contract without before/after balance check. Fee-on-transfer tokens will cause accounting discrepancy between recorded and actual amounts.
+204,b155c4de6012,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+205,b155c4de6012,Medium,Arithmetic,Integer Overflow,Arithmetic in unchecked block bypasses Solidity 0.8+ overflow protection. Ensure values are guaranteed to be within safe bounds.
+206,b155c4de6012,Medium,Input Validation,Missing Zero Address Check,Setter function accepts address parameter without zero-address validation. Setting critical addresses to address(0) can permanently brick the contract.
+207,b2a8c124d062,Medium,ERC20,Fee-on-Transfer,Token transfer to contract without before/after balance check. Fee-on-transfer tokens will cause accounting discrepancy between recorded and actual amounts.
+208,b2a8c124d062,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+209,b2a8c124d062,Medium,Arithmetic,Integer Overflow,Arithmetic in unchecked block bypasses Solidity 0.8+ overflow protection. Ensure values are guaranteed to be within safe bounds.
+210,b2a8c124d062,Medium,Input Validation,Missing Zero Address Check,Setter function accepts address parameter without zero-address validation. Setting critical addresses to address(0) can permanently brick the contract.
+211,b2a8c124d062,High,Accounting Error,Share Calculation Error,"First-depositor vulnerability: when totalSupply is zero, attacker can deposit minimal amount, then donate tokens to inflate share price, causing subsequent depositors to lose funds."
+212,b7fc4d82013a,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+213,b7fc4d82013a,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+214,b7fc4d82013a,Medium,ERC20,Fee-on-Transfer,Token transfer to contract without before/after balance check. Fee-on-transfer tokens will cause accounting discrepancy between recorded and actual amounts.
+215,b7fc4d82013a,High,Governance,Flash Loan Governance,Governance voting power derived from current balance instead of historical snapshots. Flash loans can temporarily inflate voting power to pass malicious proposals.
+216,b7fc4d82013a,Medium,Logic Error,Incorrect Initialization,"Constructor in upgradeable contract sets state in implementation, not proxy. Use initializer function instead of constructor for proxy-compatible initialization."
+217,ba93b3b8d7cf,High,Reentrancy,Cross-function Reentrancy,External call with value transfer detected without reentrancy guard. State changes after external calls can be exploited via reentrancy attacks to drain funds.
+218,ba93b3b8d7cf,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+219,ba93b3b8d7cf,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+220,ba93b3b8d7cf,Medium,ERC20,Fee-on-Transfer,Token transfer to contract without before/after balance check. Fee-on-transfer tokens will cause accounting discrepancy between recorded and actual amounts.
+221,ba93b3b8d7cf,Medium,Accounting Error,Balance Inconsistency,Contract relies on its own token balance for accounting. Direct token transfers (donations) or rebasing can manipulate the balance and break internal accounting.
+222,bb3018c8812c,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+223,bb3018c8812c,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+224,bb3018c8812c,Medium,Arithmetic,Integer Overflow,Arithmetic in unchecked block bypasses Solidity 0.8+ overflow protection. Ensure values are guaranteed to be within safe bounds.
+225,bb3018c8812c,Medium,Logic Error,State Inconsistency,Storage deletion detected. Verify that all related state variables and mappings are consistently updated to prevent stale references and accounting errors.
+226,bb3018c8812c,Medium,Logic Error,Incorrect Initialization,"Constructor in upgradeable contract sets state in implementation, not proxy. Use initializer function instead of constructor for proxy-compatible initialization."
+227,c20104cb90d7,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+228,c20104cb90d7,Medium,Input Validation,Missing Zero Address Check,Setter function accepts address parameter without zero-address validation. Setting critical addresses to address(0) can permanently brick the contract.
+229,c20104cb90d7,High,"Logic Error, Rebalance",Incorrect Parameter,"In the rebalance() function of Timeswap V2, when a user executes TimeswapV2PoolRebalance.GivenLong1, the contract mistakenly uses pool.long0Balance as the calculation parameter, whereas it should be pool.long1Balance."
+230,c20104cb90d7,High,ERC1155,Reward Manipulation,"In ERC1155, using totalSupply() + 1 as the new tokenId may lead to duplication, which can result in incorrect asset allocation."
+231,c20104cb90d7,High,DoS,Missing Initialization,"The collect() function calls transferFees() before long0Fees, long1Fees, and shortFees are properly initialized. As a result, the actual transfer amount is zero. Although the fees in _feesPositions are still burned, the user does not receive any funds, leading to asset loss and state inconsistency."
+232,c2426a2ab283,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+233,c2426a2ab283,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+234,c2426a2ab283,Medium,ERC20,Approval Issue,ERC20 approve called without first resetting to zero. The known approve race condition allows a spender to use both old and new allowance.
+235,c2426a2ab283,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+236,c2426a2ab283,Medium,Arithmetic,Integer Overflow,Arithmetic in unchecked block bypasses Solidity 0.8+ overflow protection. Ensure values are guaranteed to be within safe bounds.
+237,c2426a2ab283,Medium,Logic Error,State Inconsistency,Storage deletion detected. Verify that all related state variables and mappings are consistently updated to prevent stale references and accounting errors.
+238,d562802cb53a,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+239,d562802cb53a,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+240,d562802cb53a,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+241,d562802cb53a,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+242,d562802cb53a,Medium,Arithmetic,Integer Overflow,Arithmetic in unchecked block bypasses Solidity 0.8+ overflow protection. Ensure values are guaranteed to be within safe bounds.
+243,d562802cb53a,High,Governance,Flash Loan Governance,Governance voting power derived from current balance instead of historical snapshots. Flash loans can temporarily inflate voting power to pass malicious proposals.
+244,d9b35c0c87a4,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+245,d9b35c0c87a4,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+246,d9b35c0c87a4,Medium,ERC20,Approval Issue,ERC20 approve called without first resetting to zero. The known approve race condition allows a spender to use both old and new allowance.
+247,d9b35c0c87a4,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+248,d9b35c0c87a4,Medium,Arithmetic,Integer Overflow,Arithmetic in unchecked block bypasses Solidity 0.8+ overflow protection. Ensure values are guaranteed to be within safe bounds.
+249,dd17040a53bc,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+250,dd17040a53bc,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+251,dd17040a53bc,High,Oracle,Price Manipulation,Spot price derived from DEX pool reserves or current state. This is trivially manipulable via flash loans within a single transaction.
+252,dd17040a53bc,Medium,ERC20,Fee-on-Transfer,Token transfer to contract without before/after balance check. Fee-on-transfer tokens will cause accounting discrepancy between recorded and actual amounts.
+253,dd17040a53bc,Medium,ERC20,Approval Issue,ERC20 approve called without first resetting to zero. The known approve race condition allows a spender to use both old and new allowance.
+254,dd17040a53bc,Medium,Logic Error,Incorrect Initialization,"Constructor in upgradeable contract sets state in implementation, not proxy. Use initializer function instead of constructor for proxy-compatible initialization."
+255,e0d2d83ea351,Medium,ERC20,Fee-on-Transfer,Token transfer to contract without before/after balance check. Fee-on-transfer tokens will cause accounting discrepancy between recorded and actual amounts.
+256,e0d2d83ea351,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+257,e0d2d83ea351,Medium,Logic Error,Incorrect Initialization,"Constructor in upgradeable contract sets state in implementation, not proxy. Use initializer function instead of constructor for proxy-compatible initialization."
+258,e0d2d83ea351,Medium,Accounting Error,Balance Inconsistency,Contract relies on its own token balance for accounting. Direct token transfers (donations) or rebasing can manipulate the balance and break internal accounting.
+259,e0d2d83ea351,High,Accounting Error,Share Calculation Error,"First-depositor vulnerability: when totalSupply is zero, attacker can deposit minimal amount, then donate tokens to inflate share price, causing subsequent depositors to lose funds."
+260,e169bbefc6e2,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+261,e169bbefc6e2,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+262,e169bbefc6e2,Medium,Logic Error,State Inconsistency,Storage deletion detected. Verify that all related state variables and mappings are consistently updated to prevent stale references and accounting errors.
+263,e169bbefc6e2,Medium,Logic Error,Incorrect Initialization,"Constructor in upgradeable contract sets state in implementation, not proxy. Use initializer function instead of constructor for proxy-compatible initialization."
+264,e169bbefc6e2,Medium,Accounting Error,Balance Inconsistency,Contract relies on its own token balance for accounting. Direct token transfers (donations) or rebasing can manipulate the balance and break internal accounting.
+265,e169bbefc6e2,Medium,Accounting Error,State Update Inconsistency,"During initialization, there was no check to verify whether lpToken0 or lpToken1 was the same as output, which caused the trading fees accumulated during liquidity removal to be incorrectly counted toward the liquidity position and re-added. This resulted in LP rewards and fee distribution states being inconsistent with the actual assets."
+266,e169bbefc6e2,High,Slippage,Invalid Slippage Control / Missing slippage check,"The slippage protection threshold was incorrectly based on the OP-to-USD/ETH price instead of the actual alUSD/alETH trading pair price, resulting in an inaccurate minimum trade size threshold and exposure to sandwich attacks."
+267,e6e43dfea59f,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+268,e6e43dfea59f,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+269,e6e43dfea59f,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+270,e6e43dfea59f,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+271,e6e43dfea59f,Medium,Arithmetic,Integer Overflow,Arithmetic in unchecked block bypasses Solidity 0.8+ overflow protection. Ensure values are guaranteed to be within safe bounds.
+272,e6e43dfea59f,Medium,Logic Error,State Inconsistency,Storage deletion detected. Verify that all related state variables and mappings are consistently updated to prevent stale references and accounting errors.
+273,e6e43dfea59f,Medium,Logic Error,Incorrect Initialization,"Constructor in upgradeable contract sets state in implementation, not proxy. Use initializer function instead of constructor for proxy-compatible initialization."
+274,e7921851ec01,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+275,e7921851ec01,Medium,ERC20,Fee-on-Transfer,Token transfer to contract without before/after balance check. Fee-on-transfer tokens will cause accounting discrepancy between recorded and actual amounts.
+276,e7921851ec01,Medium,Arithmetic,Precision Loss,Division before multiplication causes precision loss in Solidity integer arithmetic. Multiplication should be performed first to preserve precision.
+277,e7921851ec01,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+278,e7921851ec01,High,Liquidation,Incorrect Liquidation,"Liquidation function detected. Verify health factor calculation, liquidation thresholds, incentive structures, and that partial liquidation is handled correctly."
+279,e7921851ec01,Medium,Logic Error,Incorrect Initialization,"Constructor in upgradeable contract sets state in implementation, not proxy. Use initializer function instead of constructor for proxy-compatible initialization."
+280,e99e64a8abf1,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+281,e99e64a8abf1,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+282,e99e64a8abf1,Medium,Logic Error,Incorrect Initialization,"Constructor in upgradeable contract sets state in implementation, not proxy. Use initializer function instead of constructor for proxy-compatible initialization."
+283,e99e64a8abf1,Medium,Access Control,Bypass Mechanism,"AlchemicTokenV2Base.lowerHasMinted() shares the same permission level as mint(), allowing whitelisted users to arbitrarily reduce their totalMinted and bypass the minting cap enforced in mint().Whitelisted users can mint as more tokens as they want to any recipients."
+284,e99e64a8abf1,Medium,Slippage,minOut set to 0,TransmuterBuffer._alchemistDeposit() calls IAlchemistV2(alchemist).depositUnderlying() with minOut hardcoded to 0.Setting minOut to 0 means no slippage protection. Users may suffer significant losses.
+285,ee25ec7abd40,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+286,ee25ec7abd40,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+287,ee25ec7abd40,Medium,Arithmetic,Precision Loss,Division before multiplication causes precision loss in Solidity integer arithmetic. Multiplication should be performed first to preserve precision.
+288,ee25ec7abd40,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+289,ee25ec7abd40,Medium,Logic Error,Incorrect Initialization,"Constructor in upgradeable contract sets state in implementation, not proxy. Use initializer function instead of constructor for proxy-compatible initialization."
+290,fa1836e0615e,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+291,fa1836e0615e,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+292,fa1836e0615e,High,Oracle,Price Manipulation,Spot price derived from DEX pool reserves or current state. This is trivially manipulable via flash loans within a single transaction.
+293,fa1836e0615e,Medium,Arithmetic,Precision Loss,"invariant() performs division before multiplication when executing FullMath.mulDiv(), leading to data being truncated when dealing with low-precision decimal tokens. This allows attackers to extract assets while still satisfying the invariant condition."
+294,fa1836e0615e,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+295,fa1836e0615e,Medium,Arithmetic,Integer Overflow,Arithmetic in unchecked block bypasses Solidity 0.8+ overflow protection. Ensure values are guaranteed to be within safe bounds.
+296,fee749ecd513,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+297,fee749ecd513,Medium,Input Validation,Missing Zero Address Check,Setter function accepts address parameter without zero-address validation. Setting critical addresses to address(0) can permanently brick the contract.
+298,fee749ecd513,High,"Arithmetic, ERC721, Governance",Incorrect Parameter,"_afterTokenTransfer incorrectly transfers voting units between ""user addresses"" instead of ""delegated addresses,"" causing an underflow in the unchecked block of _moveDelegates that grants accounts maximum voting power."
+299,fee749ecd513,High,"DoS, ERC721, Governance","Incorrect Parameter, Invariant Violation","_afterTokenTransfer incorrectly attempts to subtract voting units from the ""token owner"" instead of their ""delegate,"" causing a revert when the owner’s direct voting balance is zero after delegation, thereby freezing NFT transfers and burns."
+300,fee749ecd513,High,Logic Error,"Implementation Error, Incorrect Parameter","_writeCheckpoint fails to consolidate multiple updates within the same block, allowing multiple checkpoints with identical timestamps to corrupt the binary search in getPastVotes, leading to incorrect voting weight calculations."
+301,empty,empty,empty,empty,empty
+302,empty,empty,empty,empty,empty
+303,empty,empty,empty,empty,empty
+304,empty,empty,empty,empty,empty
+305,empty,empty,empty,empty,empty
+306,empty,empty,empty,empty,empty
+307,empty,empty,empty,empty,empty
+308,empty,empty,empty,empty,empty
+309,empty,empty,empty,empty,empty
+310,empty,empty,empty,empty,empty
+311,empty,empty,empty,empty,empty
+312,empty,empty,empty,empty,empty
+313,empty,empty,empty,empty,empty
+314,empty,empty,empty,empty,empty
+315,empty,empty,empty,empty,empty
+316,empty,empty,empty,empty,empty
+317,empty,empty,empty,empty,empty
+318,empty,empty,empty,empty,empty
+319,empty,empty,empty,empty,empty
+320,empty,empty,empty,empty,empty
+321,empty,empty,empty,empty,empty
+322,empty,empty,empty,empty,empty
+323,empty,empty,empty,empty,empty
+324,empty,empty,empty,empty,empty
+325,empty,empty,empty,empty,empty
+326,empty,empty,empty,empty,empty
+327,empty,empty,empty,empty,empty
+328,empty,empty,empty,empty,empty
+329,empty,empty,empty,empty,empty
+330,empty,empty,empty,empty,empty
+331,empty,empty,empty,empty,empty
+332,empty,empty,empty,empty,empty
+333,empty,empty,empty,empty,empty
+334,empty,empty,empty,empty,empty
+335,empty,empty,empty,empty,empty
+336,empty,empty,empty,empty,empty
+337,empty,empty,empty,empty,empty
+338,empty,empty,empty,empty,empty
+339,empty,empty,empty,empty,empty
+340,empty,empty,empty,empty,empty
+341,empty,empty,empty,empty,empty
+342,empty,empty,empty,empty,empty
+343,empty,empty,empty,empty,empty
+344,empty,empty,empty,empty,empty
+345,empty,empty,empty,empty,empty
+346,empty,empty,empty,empty,empty
+347,empty,empty,empty,empty,empty
+348,empty,empty,empty,empty,empty
+349,empty,empty,empty,empty,empty
+350,empty,empty,empty,empty,empty
+351,empty,empty,empty,empty,empty
+352,empty,empty,empty,empty,empty
+353,empty,empty,empty,empty,empty
+354,empty,empty,empty,empty,empty
+355,empty,empty,empty,empty,empty
+356,empty,empty,empty,empty,empty
+357,empty,empty,empty,empty,empty
+358,empty,empty,empty,empty,empty
+359,empty,empty,empty,empty,empty
+360,empty,empty,empty,empty,empty
+361,empty,empty,empty,empty,empty
+362,empty,empty,empty,empty,empty
+363,empty,empty,empty,empty,empty
+364,empty,empty,empty,empty,empty
+365,empty,empty,empty,empty,empty
+366,empty,empty,empty,empty,empty
+367,empty,empty,empty,empty,empty
+368,empty,empty,empty,empty,empty
+369,empty,empty,empty,empty,empty
+370,empty,empty,empty,empty,empty
+371,empty,empty,empty,empty,empty
+372,empty,empty,empty,empty,empty
+373,empty,empty,empty,empty,empty
+374,empty,empty,empty,empty,empty
+375,empty,empty,empty,empty,empty
+376,empty,empty,empty,empty,empty
+377,empty,empty,empty,empty,empty
+378,empty,empty,empty,empty,empty
+379,empty,empty,empty,empty,empty
+380,empty,empty,empty,empty,empty
+381,empty,empty,empty,empty,empty
+382,empty,empty,empty,empty,empty
+383,empty,empty,empty,empty,empty
+384,empty,empty,empty,empty,empty
+385,empty,empty,empty,empty,empty
+386,empty,empty,empty,empty,empty
+387,empty,empty,empty,empty,empty
+388,empty,empty,empty,empty,empty
+389,empty,empty,empty,empty,empty
+390,empty,empty,empty,empty,empty
+391,empty,empty,empty,empty,empty
+392,empty,empty,empty,empty,empty
+393,empty,empty,empty,empty,empty
+394,empty,empty,empty,empty,empty
+395,empty,empty,empty,empty,empty
+396,empty,empty,empty,empty,empty
+397,empty,empty,empty,empty,empty
+398,empty,empty,empty,empty,empty
+399,empty,empty,empty,empty,empty
+400,empty,empty,empty,empty,empty

@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+*.swp
+
+# Competition data (large; download locally per BASTET_CONTEXT.md)
+onesavie-bastet/data/
+onesavie-bastet/train.zip
+onesavie-bastet/test.zip
+
+# Local scratch / temp
+onesavie-bastet/_tmp_*
+onesavie-bastet/*.tmp
+
+# Vendor skills (clone locally; see BASTET_CONTEXT.md)
+onesavie-bastet/vendor/

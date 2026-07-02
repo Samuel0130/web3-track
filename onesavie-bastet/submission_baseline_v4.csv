@@ -1,0 +1,401 @@
+Property,repo_path,severity,tag,subtag,description
+1,0315ba9d8121,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+2,0315ba9d8121,Medium,Liquidation,No Incentive to Liquidate,The protocol lacks minLoanSize check.There will be no incentive for liquidators to liquidate small underwater positions given the gas cost.
+3,0315ba9d8121,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+4,0315ba9d8121,Medium,DoS,Bad Condition,"In safeDecimals(), when data.length >= 32, it uses abi.decode to return a uint8. However, if data.length is greater than 32, it will cause abi.decode to revert."
+5,03196f805abb,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+6,03196f805abb,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(0) for invalid signatures, so setting signer/maker to address(0) can make arbitrary signatures pass and bypass authorization. In addition, idToOwner defaults unminted tokenIds to address(0), letting attackers target non-minted NFTs within the trade/transfer flow."
+7,03196f805abb,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+8,03196f805abb,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+9,099243e83259,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+10,099243e83259,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(0) for invalid signatures, so setting signer/maker to address(0) can make arbitrary signatures pass and bypass authorization. In addition, idToOwner defaults unminted tokenIds to address(0), letting attackers target non-minted NFTs within the trade/transfer flow."
+11,099243e83259,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+12,099243e83259,Medium,DoS,Bad Condition,"In safeDecimals(), when data.length >= 32, it uses abi.decode to return a uint8. However, if data.length is greater than 32, it will cause abi.decode to revert."
+13,103f39b0f29b,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+14,103f39b0f29b,Medium,Input Validation,Invalid Validation,The bidirectional mapping is not properly maintained. addToken() overwrites vaults but does not remove the corresponding token from the tokens array.
+15,103f39b0f29b,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+16,103f39b0f29b,Medium,DoS,Bad Condition,"In safeDecimals(), when data.length >= 32, it uses abi.decode to return a uint8. However, if data.length is greater than 32, it will cause abi.decode to revert."
+17,1167ec3a176e,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+18,1167ec3a176e,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+19,1167ec3a176e,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+20,1167ec3a176e,Medium,Input Validation,Invalid Validation,The bidirectional mapping is not properly maintained. addToken() overwrites vaults but does not remove the corresponding token from the tokens array.
+21,198fa93fabdd,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(0) for invalid signatures, so setting signer/maker to address(0) can make arbitrary signatures pass and bypass authorization. In addition, idToOwner defaults unminted tokenIds to address(0), letting attackers target non-minted NFTs within the trade/transfer flow."
+22,198fa93fabdd,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+23,198fa93fabdd,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+24,198fa93fabdd,Medium,Arithmetic,Precision Loss,"Multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+25,1d8f1f43cde9,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+26,1d8f1f43cde9,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(0) for invalid signatures, so setting signer/maker to address(0) can make arbitrary signatures pass and bypass authorization. In addition, idToOwner defaults unminted tokenIds to address(0), letting attackers target non-minted NFTs within the trade/transfer flow."
+27,1d8f1f43cde9,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+28,1d8f1f43cde9,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+29,27c6f2a68058,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(0) for invalid signatures, so setting signer/maker to address(0) can make arbitrary signatures pass and bypass authorization. In addition, idToOwner defaults unminted tokenIds to address(0), letting attackers target non-minted NFTs within the trade/transfer flow."
+30,27c6f2a68058,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+31,27c6f2a68058,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+32,27c6f2a68058,Medium,Arithmetic,Precision Loss,"Multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+33,2c5e13b4e147,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+34,348856fe60ac,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(0) for invalid signatures, so setting signer/maker to address(0) can make arbitrary signatures pass and bypass authorization. In addition, idToOwner defaults unminted tokenIds to address(0), letting attackers target non-minted NFTs within the trade/transfer flow."
+35,348856fe60ac,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+36,348856fe60ac,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+37,348856fe60ac,Medium,Arithmetic,Precision Loss,"Multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+38,40cc38c69cca,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+39,40cc38c69cca,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+40,40cc38c69cca,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+41,40cc38c69cca,Medium,Input Validation,Invalid Validation,The bidirectional mapping is not properly maintained. addToken() overwrites vaults but does not remove the corresponding token from the tokens array.
+42,485f7b9ccb0a,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(0) for invalid signatures, so setting signer/maker to address(0) can make arbitrary signatures pass and bypass authorization. In addition, idToOwner defaults unminted tokenIds to address(0), letting attackers target non-minted NFTs within the trade/transfer flow."
+43,485f7b9ccb0a,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+44,485f7b9ccb0a,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+45,485f7b9ccb0a,Medium,Arithmetic,Precision Loss,"Multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+46,4ef0b4d678ab,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+47,4ef0b4d678ab,Medium,Input Validation,Invalid Validation,The bidirectional mapping is not properly maintained. addToken() overwrites vaults but does not remove the corresponding token from the tokens array.
+48,4ef0b4d678ab,Medium,Accounting Error,State Update Inconsistency,"In cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+49,4ef0b4d678ab,Medium,DoS,Bad Condition,"In safeDecimals(), when data.length >= 32, it uses abi.decode to return a uint8. However, if data.length is greater than 32, it will cause abi.decode to revert."
+50,51c6dc5fd57f,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(0) for invalid signatures, so setting signer/maker to address(0) can make arbitrary signatures pass and bypass authorization. In addition, idToOwner defaults unminted tokenIds to address(0), letting attackers target non-minted NFTs within the trade/transfer flow."
+51,51c6dc5fd57f,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+52,51c6dc5fd57f,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+53,51c6dc5fd57f,Medium,Arithmetic,Precision Loss,"Multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+54,54405135ebf3,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+55,54405135ebf3,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(0) for invalid signatures, so setting signer/maker to address(0) can make arbitrary signatures pass and bypass authorization. In addition, idToOwner defaults unminted tokenIds to address(0), letting attackers target non-minted NFTs within the trade/transfer flow."
+56,54405135ebf3,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+57,54405135ebf3,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+58,592eed5791df,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+59,592eed5791df,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+60,592eed5791df,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+61,592eed5791df,Medium,Arithmetic,Precision Loss,"Multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+62,7100a75d6ebd,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+63,7100a75d6ebd,Medium,Input Validation,Invalid Validation,The bidirectional mapping is not properly maintained. addToken() overwrites vaults but does not remove the corresponding token from the tokens array.
+64,7100a75d6ebd,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+65,7100a75d6ebd,Medium,DoS,Bad Condition,"In safeDecimals(), when data.length >= 32, it uses abi.decode to return a uint8. However, if data.length is greater than 32, it will cause abi.decode to revert."
+66,73f6a793d916,Medium,Input Validation,Invalid Validation,The bidirectional mapping is not properly maintained. addToken() overwrites vaults but does not remove the corresponding token from the tokens array.
+67,73f6a793d916,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+68,73f6a793d916,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+69,73f6a793d916,Medium,Arithmetic,Precision Loss,"Multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+70,7b5e1803022e,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+71,7b5e1803022e,Medium,Liquidation,No Incentive to Liquidate,The protocol lacks minLoanSize check.There will be no incentive for liquidators to liquidate small underwater positions given the gas cost.
+72,7b5e1803022e,Medium,Input Validation,Invalid Validation,The bidirectional mapping is not properly maintained. addToken() overwrites vaults but does not remove the corresponding token from the tokens array.
+73,7b5e1803022e,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+74,7b5e1803022e,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+75,7bbe3d81960c,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+76,7bbe3d81960c,Medium,DoS,Bad Condition,"In safeDecimals(), when data.length >= 32, it uses abi.decode to return a uint8. However, if data.length is greater than 32, it will cause abi.decode to revert."
+77,7bbe3d81960c,Medium,Arithmetic,Precision Loss,"Multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+78,804fe35b0164,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+79,804fe35b0164,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(0) for invalid signatures, so setting signer/maker to address(0) can make arbitrary signatures pass and bypass authorization. In addition, idToOwner defaults unminted tokenIds to address(0), letting attackers target non-minted NFTs within the trade/transfer flow."
+80,804fe35b0164,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+81,804fe35b0164,Medium,DoS,Bad Condition,"In safeDecimals(), when data.length >= 32, it uses abi.decode to return a uint8. However, if data.length is greater than 32, it will cause abi.decode to revert."
+82,8a20eb1e521f,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+83,8a20eb1e521f,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(0) for invalid signatures, so setting signer/maker to address(0) can make arbitrary signatures pass and bypass authorization. In addition, idToOwner defaults unminted tokenIds to address(0), letting attackers target non-minted NFTs within the trade/transfer flow."
+84,8a20eb1e521f,Medium,Liquidation,No Incentive to Liquidate,The protocol lacks minLoanSize check.There will be no incentive for liquidators to liquidate small underwater positions given the gas cost.
+85,8a20eb1e521f,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+86,8a20eb1e521f,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+87,8f18f7d5c396,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+88,8f18f7d5c396,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+89,9470d2cf198f,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+90,9470d2cf198f,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+91,9470d2cf198f,Medium,DoS,Bad Condition,"In safeDecimals(), when data.length >= 32, it uses abi.decode to return a uint8. However, if data.length is greater than 32, it will cause abi.decode to revert."
+92,9470d2cf198f,Medium,Input Validation,Invalid Validation,The bidirectional mapping is not properly maintained. addToken() overwrites vaults but does not remove the corresponding token from the tokens array.
+93,9470d2cf198f,Medium,Accounting Error,State Update Inconsistency,"In cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+94,97843b77b287,Medium,Liquidation,No Incentive to Liquidate,The protocol lacks minLoanSize check.There will be no incentive for liquidators to liquidate small underwater positions given the gas cost.
+95,97843b77b287,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+96,97843b77b287,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+97,97843b77b287,Medium,Arithmetic,Precision Loss,"Multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+98,97843b77b287,Medium,Input Validation,Invalid Validation,The bidirectional mapping is not properly maintained. addToken() overwrites vaults but does not remove the corresponding token from the tokens array.
+99,98b7c1691811,Medium,Input Validation,Invalid Validation,The bidirectional mapping is not properly maintained. addToken() overwrites vaults but does not remove the corresponding token from the tokens array.
+100,98b7c1691811,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+101,98b7c1691811,Medium,Accounting Error,State Update Inconsistency,"In cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+102,9befb133ee74,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+103,9befb133ee74,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+104,9befb133ee74,Medium,Input Validation,Invalid Validation,The bidirectional mapping is not properly maintained. addToken() overwrites vaults but does not remove the corresponding token from the tokens array.
+105,9befb133ee74,Medium,Accounting Error,State Update Inconsistency,"In cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+106,9befb133ee74,Medium,Arithmetic,Precision Loss,"Multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+107,9cc1dc4ae06a,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+108,9cc1dc4ae06a,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+109,9cc1dc4ae06a,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+110,9cc1dc4ae06a,Medium,Arithmetic,Precision Loss,"Multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+111,9cc1dc4ae06a,Medium,Input Validation,Invalid Validation,The bidirectional mapping is not properly maintained. addToken() overwrites vaults but does not remove the corresponding token from the tokens array.
+112,9ddd6b83c27e,Medium,Liquidation,No Incentive to Liquidate,The protocol lacks minLoanSize check.There will be no incentive for liquidators to liquidate small underwater positions given the gas cost.
+113,9ddd6b83c27e,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+114,9ddd6b83c27e,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+115,9ddd6b83c27e,Medium,Input Validation,Invalid Validation,The bidirectional mapping is not properly maintained. addToken() overwrites vaults but does not remove the corresponding token from the tokens array.
+116,9ddd6b83c27e,Medium,Accounting Error,State Update Inconsistency,"In cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+117,a1ee58021528,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+118,a3e15237ea08,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+119,a3e15237ea08,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+120,a3e15237ea08,Medium,DoS,Bad Condition,"In safeDecimals(), when data.length >= 32, it uses abi.decode to return a uint8. However, if data.length is greater than 32, it will cause abi.decode to revert."
+121,a3e15237ea08,Medium,Input Validation,Invalid Validation,The bidirectional mapping is not properly maintained. addToken() overwrites vaults but does not remove the corresponding token from the tokens array.
+122,a3e15237ea08,Medium,Accounting Error,State Update Inconsistency,"In cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+123,a4d91fb1550f,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+124,a4d91fb1550f,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(0) for invalid signatures, so setting signer/maker to address(0) can make arbitrary signatures pass and bypass authorization. In addition, idToOwner defaults unminted tokenIds to address(0), letting attackers target non-minted NFTs within the trade/transfer flow."
+125,a4d91fb1550f,Medium,Liquidation,No Incentive to Liquidate,The protocol lacks minLoanSize check.There will be no incentive for liquidators to liquidate small underwater positions given the gas cost.
+126,a4d91fb1550f,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+127,a4d91fb1550f,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+128,a8884f87db1a,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(0) for invalid signatures, so setting signer/maker to address(0) can make arbitrary signatures pass and bypass authorization. In addition, idToOwner defaults unminted tokenIds to address(0), letting attackers target non-minted NFTs within the trade/transfer flow."
+129,a8884f87db1a,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+130,af8e4af75dc2,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(0) for invalid signatures, so setting signer/maker to address(0) can make arbitrary signatures pass and bypass authorization. In addition, idToOwner defaults unminted tokenIds to address(0), letting attackers target non-minted NFTs within the trade/transfer flow."
+131,af8e4af75dc2,Medium,Liquidation,No Incentive to Liquidate,The protocol lacks minLoanSize check.There will be no incentive for liquidators to liquidate small underwater positions given the gas cost.
+132,af8e4af75dc2,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+133,af8e4af75dc2,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+134,af8e4af75dc2,Medium,Arithmetic,Precision Loss,"Multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+135,afa60bc8003d,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+136,b155c4de6012,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+137,b155c4de6012,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+138,b155c4de6012,Medium,DoS,Bad Condition,"In safeDecimals(), when data.length >= 32, it uses abi.decode to return a uint8. However, if data.length is greater than 32, it will cause abi.decode to revert."
+139,b155c4de6012,Medium,Arithmetic,Precision Loss,"Multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+140,b155c4de6012,Medium,Input Validation,Invalid Validation,The bidirectional mapping is not properly maintained. addToken() overwrites vaults but does not remove the corresponding token from the tokens array.
+141,b2a8c124d062,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(0) for invalid signatures, so setting signer/maker to address(0) can make arbitrary signatures pass and bypass authorization. In addition, idToOwner defaults unminted tokenIds to address(0), letting attackers target non-minted NFTs within the trade/transfer flow."
+142,b2a8c124d062,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+143,b2a8c124d062,Medium,DoS,Bad Condition,"In safeDecimals(), when data.length >= 32, it uses abi.decode to return a uint8. However, if data.length is greater than 32, it will cause abi.decode to revert."
+144,b2a8c124d062,Medium,Arithmetic,Precision Loss,"Multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+145,b2a8c124d062,Medium,Accounting Error,State Update Inconsistency,"In cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+146,b7fc4d82013a,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+147,b7fc4d82013a,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+148,b7fc4d82013a,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+149,b7fc4d82013a,Medium,Input Validation,Invalid Validation,The bidirectional mapping is not properly maintained. addToken() overwrites vaults but does not remove the corresponding token from the tokens array.
+150,b7fc4d82013a,Medium,Accounting Error,State Update Inconsistency,"In cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+151,ba93b3b8d7cf,Medium,Liquidation,No Incentive to Liquidate,The protocol lacks minLoanSize check.There will be no incentive for liquidators to liquidate small underwater positions given the gas cost.
+152,ba93b3b8d7cf,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+153,bb3018c8812c,Medium,DoS,Bad Condition,"In safeDecimals(), when data.length >= 32, it uses abi.decode to return a uint8. However, if data.length is greater than 32, it will cause abi.decode to revert."
+154,bb3018c8812c,Medium,Arithmetic,Precision Loss,"Multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+155,bb3018c8812c,Medium,Input Validation,Invalid Validation,The bidirectional mapping is not properly maintained. addToken() overwrites vaults but does not remove the corresponding token from the tokens array.
+156,bb3018c8812c,Medium,Accounting Error,State Update Inconsistency,"In cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+157,bb3018c8812c,Medium,Access Control,Centralization Risk,Allows strategists to unintentionally or maliciously add/remove strategies in unauthorized vaults.
+158,c20104cb90d7,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+159,c20104cb90d7,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+160,c20104cb90d7,Medium,DoS,Bad Condition,"In safeDecimals(), when data.length >= 32, it uses abi.decode to return a uint8. However, if data.length is greater than 32, it will cause abi.decode to revert."
+161,c20104cb90d7,Medium,Arithmetic,Precision Loss,"Multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+162,c2426a2ab283,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(0) for invalid signatures, so setting signer/maker to address(0) can make arbitrary signatures pass and bypass authorization. In addition, idToOwner defaults unminted tokenIds to address(0), letting attackers target non-minted NFTs within the trade/transfer flow."
+163,c2426a2ab283,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+164,c2426a2ab283,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+165,c2426a2ab283,Medium,Arithmetic,Precision Loss,"Multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+166,c2426a2ab283,Medium,Accounting Error,State Update Inconsistency,"In cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+167,d562802cb53a,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+168,d562802cb53a,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+169,d562802cb53a,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+170,d562802cb53a,Medium,Arithmetic,Precision Loss,"Multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+171,d562802cb53a,Medium,Input Validation,Invalid Validation,The bidirectional mapping is not properly maintained. addToken() overwrites vaults but does not remove the corresponding token from the tokens array.
+172,d9b35c0c87a4,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+173,d9b35c0c87a4,Medium,Input Validation,Invalid Validation,The bidirectional mapping is not properly maintained. addToken() overwrites vaults but does not remove the corresponding token from the tokens array.
+174,d9b35c0c87a4,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+175,d9b35c0c87a4,Medium,DoS,Bad Condition,"In safeDecimals(), when data.length >= 32, it uses abi.decode to return a uint8. However, if data.length is greater than 32, it will cause abi.decode to revert."
+176,d9b35c0c87a4,Medium,Arithmetic,Precision Loss,"Multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+177,dd17040a53bc,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+178,dd17040a53bc,Medium,Input Validation,Invalid Validation,The bidirectional mapping is not properly maintained. addToken() overwrites vaults but does not remove the corresponding token from the tokens array.
+179,dd17040a53bc,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+180,dd17040a53bc,Medium,DoS,Bad Condition,"In safeDecimals(), when data.length >= 32, it uses abi.decode to return a uint8. However, if data.length is greater than 32, it will cause abi.decode to revert."
+181,dd17040a53bc,Medium,Arithmetic,Precision Loss,"Multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+182,e0d2d83ea351,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+183,e0d2d83ea351,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(0) for invalid signatures, so setting signer/maker to address(0) can make arbitrary signatures pass and bypass authorization. In addition, idToOwner defaults unminted tokenIds to address(0), letting attackers target non-minted NFTs within the trade/transfer flow."
+184,e0d2d83ea351,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+185,e0d2d83ea351,Medium,DoS,Bad Condition,"In safeDecimals(), when data.length >= 32, it uses abi.decode to return a uint8. However, if data.length is greater than 32, it will cause abi.decode to revert."
+186,e0d2d83ea351,Medium,Accounting Error,State Update Inconsistency,"In cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+187,e169bbefc6e2,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+188,e169bbefc6e2,Medium,Liquidation,No Incentive to Liquidate,The protocol lacks minLoanSize check.There will be no incentive for liquidators to liquidate small underwater positions given the gas cost.
+189,e169bbefc6e2,Medium,Input Validation,Invalid Validation,The bidirectional mapping is not properly maintained. addToken() overwrites vaults but does not remove the corresponding token from the tokens array.
+190,e169bbefc6e2,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+191,e169bbefc6e2,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+192,e6e43dfea59f,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+193,e6e43dfea59f,Medium,Input Validation,Invalid Validation,The bidirectional mapping is not properly maintained. addToken() overwrites vaults but does not remove the corresponding token from the tokens array.
+194,e6e43dfea59f,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+195,e6e43dfea59f,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+196,e6e43dfea59f,Medium,Arithmetic,Precision Loss,"Multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+197,e7921851ec01,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+198,e7921851ec01,Medium,Liquidation,No Incentive to Liquidate,The protocol lacks minLoanSize check.There will be no incentive for liquidators to liquidate small underwater positions given the gas cost.
+199,e7921851ec01,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+200,e7921851ec01,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+201,e7921851ec01,Medium,Arithmetic,Precision Loss,"Multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+202,e99e64a8abf1,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+203,e99e64a8abf1,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(0) for invalid signatures, so setting signer/maker to address(0) can make arbitrary signatures pass and bypass authorization. In addition, idToOwner defaults unminted tokenIds to address(0), letting attackers target non-minted NFTs within the trade/transfer flow."
+204,e99e64a8abf1,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+205,e99e64a8abf1,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+206,ee25ec7abd40,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+207,ee25ec7abd40,High,Input Validation,Invalid Validation,"verify does not handle the case where ecrecover returns address(0) for invalid signatures, so setting signer/maker to address(0) can make arbitrary signatures pass and bypass authorization. In addition, idToOwner defaults unminted tokenIds to address(0), letting attackers target non-minted NFTs within the trade/transfer flow."
+208,ee25ec7abd40,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+209,ee25ec7abd40,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+210,ee25ec7abd40,Medium,Arithmetic,Precision Loss,"Multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+211,fa1836e0615e,High,Reentrancy,Violating CEI / Missing nonReentrant,The lock modifier guards against reentrancy but not against cross function reentrancy.
+212,fa1836e0615e,Medium,Input Validation,Invalid Validation,The bidirectional mapping is not properly maintained. addToken() overwrites vaults but does not remove the corresponding token from the tokens array.
+213,fa1836e0615e,Medium,ERC20,Fee On Transfer Token,"When the asset or collateral is a fee-on-transfer token, the TimeswapConvenience contract cannot accurately calculate the actual amount received during transfers. This causes the Pair contract's validations to fail and the transaction to revert, as the Convenience contract does not account for the transfer fee deductions."
+214,fa1836e0615e,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+215,fa1836e0615e,Medium,Arithmetic,Precision Loss,"Multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+216,fee749ecd513,Medium,Liquidation,No Incentive to Liquidate,The protocol lacks minLoanSize check.There will be no incentive for liquidators to liquidate small underwater positions given the gas cost.
+217,fee749ecd513,Medium,Governance,Bad Condition,_checkpoint update is missed incase locked_.delegatee |= msg.sender
+218,fee749ecd513,Medium,Input Validation,Invalid Validation,The bidirectional mapping is not properly maintained. addToken() overwrites vaults but does not remove the corresponding token from the tokens array.
+219,fee749ecd513,Medium,Accounting Error,State Update Inconsistency,"In cases of insufficient funds for withdrawals, the share destruction calculation formula continues to use the old withdrawal amount parameter and does not recalculate with the updated actual withdrawal amount, resulting in users burning more shares than intended and causing unfair distribution."
+220,fee749ecd513,Medium,Arithmetic,Precision Loss,"Multiple reward distribution functions use integer division and round down when calculating, causing decimal portions of rewards to be discarded when the numerator is not divisible by the denominator, resulting in a loss of precision in user rewards."
+221,empty,empty,empty,empty,empty
+222,empty,empty,empty,empty,empty
+223,empty,empty,empty,empty,empty
+224,empty,empty,empty,empty,empty
+225,empty,empty,empty,empty,empty
+226,empty,empty,empty,empty,empty
+227,empty,empty,empty,empty,empty
+228,empty,empty,empty,empty,empty
+229,empty,empty,empty,empty,empty
+230,empty,empty,empty,empty,empty
+231,empty,empty,empty,empty,empty
+232,empty,empty,empty,empty,empty
+233,empty,empty,empty,empty,empty
+234,empty,empty,empty,empty,empty
+235,empty,empty,empty,empty,empty
+236,empty,empty,empty,empty,empty
+237,empty,empty,empty,empty,empty
+238,empty,empty,empty,empty,empty
+239,empty,empty,empty,empty,empty
+240,empty,empty,empty,empty,empty
+241,empty,empty,empty,empty,empty
+242,empty,empty,empty,empty,empty
+243,empty,empty,empty,empty,empty
+244,empty,empty,empty,empty,empty
+245,empty,empty,empty,empty,empty
+246,empty,empty,empty,empty,empty
+247,empty,empty,empty,empty,empty
+248,empty,empty,empty,empty,empty
+249,empty,empty,empty,empty,empty
+250,empty,empty,empty,empty,empty
+251,empty,empty,empty,empty,empty
+252,empty,empty,empty,empty,empty
+253,empty,empty,empty,empty,empty
+254,empty,empty,empty,empty,empty
+255,empty,empty,empty,empty,empty
+256,empty,empty,empty,empty,empty
+257,empty,empty,empty,empty,empty
+258,empty,empty,empty,empty,empty
+259,empty,empty,empty,empty,empty
+260,empty,empty,empty,empty,empty
+261,empty,empty,empty,empty,empty
+262,empty,empty,empty,empty,empty
+263,empty,empty,empty,empty,empty
+264,empty,empty,empty,empty,empty
+265,empty,empty,empty,empty,empty
+266,empty,empty,empty,empty,empty
+267,empty,empty,empty,empty,empty
+268,empty,empty,empty,empty,empty
+269,empty,empty,empty,empty,empty
+270,empty,empty,empty,empty,empty
+271,empty,empty,empty,empty,empty
+272,empty,empty,empty,empty,empty
+273,empty,empty,empty,empty,empty
+274,empty,empty,empty,empty,empty
+275,empty,empty,empty,empty,empty
+276,empty,empty,empty,empty,empty
+277,empty,empty,empty,empty,empty
+278,empty,empty,empty,empty,empty
+279,empty,empty,empty,empty,empty
+280,empty,empty,empty,empty,empty
+281,empty,empty,empty,empty,empty
+282,empty,empty,empty,empty,empty
+283,empty,empty,empty,empty,empty
+284,empty,empty,empty,empty,empty
+285,empty,empty,empty,empty,empty
+286,empty,empty,empty,empty,empty
+287,empty,empty,empty,empty,empty
+288,empty,empty,empty,empty,empty
+289,empty,empty,empty,empty,empty
+290,empty,empty,empty,empty,empty
+291,empty,empty,empty,empty,empty
+292,empty,empty,empty,empty,empty
+293,empty,empty,empty,empty,empty
+294,empty,empty,empty,empty,empty
+295,empty,empty,empty,empty,empty
+296,empty,empty,empty,empty,empty
+297,empty,empty,empty,empty,empty
+298,empty,empty,empty,empty,empty
+299,empty,empty,empty,empty,empty
+300,empty,empty,empty,empty,empty
+301,empty,empty,empty,empty,empty
+302,empty,empty,empty,empty,empty
+303,empty,empty,empty,empty,empty
+304,empty,empty,empty,empty,empty
+305,empty,empty,empty,empty,empty
+306,empty,empty,empty,empty,empty
+307,empty,empty,empty,empty,empty
+308,empty,empty,empty,empty,empty
+309,empty,empty,empty,empty,empty
+310,empty,empty,empty,empty,empty
+311,empty,empty,empty,empty,empty
+312,empty,empty,empty,empty,empty
+313,empty,empty,empty,empty,empty
+314,empty,empty,empty,empty,empty
+315,empty,empty,empty,empty,empty
+316,empty,empty,empty,empty,empty
+317,empty,empty,empty,empty,empty
+318,empty,empty,empty,empty,empty
+319,empty,empty,empty,empty,empty
+320,empty,empty,empty,empty,empty
+321,empty,empty,empty,empty,empty
+322,empty,empty,empty,empty,empty
+323,empty,empty,empty,empty,empty
+324,empty,empty,empty,empty,empty
+325,empty,empty,empty,empty,empty
+326,empty,empty,empty,empty,empty
+327,empty,empty,empty,empty,empty
+328,empty,empty,empty,empty,empty
+329,empty,empty,empty,empty,empty
+330,empty,empty,empty,empty,empty
+331,empty,empty,empty,empty,empty
+332,empty,empty,empty,empty,empty
+333,empty,empty,empty,empty,empty
+334,empty,empty,empty,empty,empty
+335,empty,empty,empty,empty,empty
+336,empty,empty,empty,empty,empty
+337,empty,empty,empty,empty,empty
+338,empty,empty,empty,empty,empty
+339,empty,empty,empty,empty,empty
+340,empty,empty,empty,empty,empty
+341,empty,empty,empty,empty,empty
+342,empty,empty,empty,empty,empty
+343,empty,empty,empty,empty,empty
+344,empty,empty,empty,empty,empty
+345,empty,empty,empty,empty,empty
+346,empty,empty,empty,empty,empty
+347,empty,empty,empty,empty,empty
+348,empty,empty,empty,empty,empty
+349,empty,empty,empty,empty,empty
+350,empty,empty,empty,empty,empty
+351,empty,empty,empty,empty,empty
+352,empty,empty,empty,empty,empty
+353,empty,empty,empty,empty,empty
+354,empty,empty,empty,empty,empty
+355,empty,empty,empty,empty,empty
+356,empty,empty,empty,empty,empty
+357,empty,empty,empty,empty,empty
+358,empty,empty,empty,empty,empty
+359,empty,empty,empty,empty,empty
+360,empty,empty,empty,empty,empty
+361,empty,empty,empty,empty,empty
+362,empty,empty,empty,empty,empty
+363,empty,empty,empty,empty,empty
+364,empty,empty,empty,empty,empty
+365,empty,empty,empty,empty,empty
+366,empty,empty,empty,empty,empty
+367,empty,empty,empty,empty,empty
+368,empty,empty,empty,empty,empty
+369,empty,empty,empty,empty,empty
+370,empty,empty,empty,empty,empty
+371,empty,empty,empty,empty,empty
+372,empty,empty,empty,empty,empty
+373,empty,empty,empty,empty,empty
+374,empty,empty,empty,empty,empty
+375,empty,empty,empty,empty,empty
+376,empty,empty,empty,empty,empty
+377,empty,empty,empty,empty,empty
+378,empty,empty,empty,empty,empty
+379,empty,empty,empty,empty,empty
+380,empty,empty,empty,empty,empty
+381,empty,empty,empty,empty,empty
+382,empty,empty,empty,empty,empty
+383,empty,empty,empty,empty,empty
+384,empty,empty,empty,empty,empty
+385,empty,empty,empty,empty,empty
+386,empty,empty,empty,empty,empty
+387,empty,empty,empty,empty,empty
+388,empty,empty,empty,empty,empty
+389,empty,empty,empty,empty,empty
+390,empty,empty,empty,empty,empty
+391,empty,empty,empty,empty,empty
+392,empty,empty,empty,empty,empty
+393,empty,empty,empty,empty,empty
+394,empty,empty,empty,empty,empty
+395,empty,empty,empty,empty,empty
+396,empty,empty,empty,empty,empty
+397,empty,empty,empty,empty,empty
+398,empty,empty,empty,empty,empty
+399,empty,empty,empty,empty,empty
+400,empty,empty,empty,empty,empty

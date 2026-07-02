@@ -1,0 +1,22 @@
+---
+description: 全目录启用 Trail of Bits skills（仅当工作区根为 onesavie-bastet 时保留本文件）
+globs: "**/*"
+alwaysApply: true
+---
+
+# Trail of Bits Skills（本地）
+
+副本路径：`vendor/trailofbits-skills`（<https://github.com/trailofbits/skills>）。Bastet / 审计 / submission 时须 **Read 以下文件并按工作流执行**。
+
+1. `vendor/trailofbits-skills/plugins/entry-point-analyzer/skills/entry-point-analyzer/SKILL.md`
+2. `vendor/trailofbits-skills/plugins/audit-context-building/skills/audit-context-building/SKILL.md`
+3. `vendor/trailofbits-skills/plugins/variant-analysis/skills/variant-analysis/SKILL.md`
+4. `vendor/trailofbits-skills/plugins/fp-check/skills/fp-check/SKILL.md`
+
+Solidity/EVM 另见 `building-secure-contracts` 下 `guidelines-advisor`、`secure-workflow-guide`、`token-integration-analyzer`、`audit-prep-assistant`，及 `cosmos-vulnerability-scanner/resources/EVM_VULNERABILITY_PATTERNS.md`。
+
+少报、验证后再写 CSV；`description` 用英文写清函数与数据流。
+
+更新：`git -C vendor/trailofbits-skills pull`
+
+> 若工作区根目录是 **`web3-track`**（上一级），以根目录 `.cursor/rules/trailofbits-skills.mdc` 为准，避免重复开启两条规则时可删除本文件。

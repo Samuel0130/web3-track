@@ -1,0 +1,401 @@
+Property,repo_path,severity,tag,subtag,description
+1,0315ba9d8121,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+2,0315ba9d8121,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+3,03196f805abb,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+4,03196f805abb,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+5,099243e83259,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+6,099243e83259,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+7,103f39b0f29b,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+8,103f39b0f29b,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+9,1167ec3a176e,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+10,1167ec3a176e,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+11,198fa93fabdd,High,Reentrancy,Cross-function Reentrancy,External call with value transfer detected without reentrancy guard. State changes after external calls can be exploited via reentrancy attacks to drain funds.
+12,198fa93fabdd,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+13,1d8f1f43cde9,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+14,1d8f1f43cde9,Medium,ERC20,Fee-on-Transfer,Token transfer to contract without before/after balance check. Fee-on-transfer tokens will cause accounting discrepancy between recorded and actual amounts.
+15,27c6f2a68058,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+16,27c6f2a68058,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+17,2c5e13b4e147,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+18,2c5e13b4e147,Medium,ERC20,Approval Issue,ERC20 approve called without first resetting to zero. The known approve race condition allows a spender to use both old and new allowance.
+19,348856fe60ac,High,Reentrancy,Cross-function Reentrancy,External call with value transfer detected without reentrancy guard. State changes after external calls can be exploited via reentrancy attacks to drain funds.
+20,348856fe60ac,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+21,40cc38c69cca,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+22,40cc38c69cca,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+23,485f7b9ccb0a,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+24,485f7b9ccb0a,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+25,4ef0b4d678ab,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+26,4ef0b4d678ab,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+27,51c6dc5fd57f,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+28,51c6dc5fd57f,Medium,ERC20,Approval Issue,ERC20 approve called without first resetting to zero. The known approve race condition allows a spender to use both old and new allowance.
+29,54405135ebf3,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+30,54405135ebf3,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+31,592eed5791df,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+32,592eed5791df,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+33,7100a75d6ebd,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+34,7100a75d6ebd,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+35,73f6a793d916,High,Reentrancy,Cross-function Reentrancy,"The repayLoan() function in the Treasury module calculates the repaid amount by comparing the Treasury’s token balance before and after safeTransferFrom(). If a malicious actor can exploit a cross-contract hook (e.g., protocol revenue payout or ERC777 tokensToSend behavior) during the transfer call to send additional tokens to the Treasury, the contract mistakenly attributes those tokens as loan repayment, reducing the attacker's debt unfairly."
+36,73f6a793d916,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+37,7b5e1803022e,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+38,7b5e1803022e,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+39,7bbe3d81960c,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+40,7bbe3d81960c,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+41,804fe35b0164,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+42,804fe35b0164,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+43,8a20eb1e521f,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+44,8a20eb1e521f,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+45,8f18f7d5c396,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+46,8f18f7d5c396,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+47,9470d2cf198f,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+48,9470d2cf198f,Medium,Input Validation,Missing Zero Address Check,Setter function accepts address parameter without zero-address validation. Setting critical addresses to address(0) can permanently brick the contract.
+49,97843b77b287,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+50,97843b77b287,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+51,98b7c1691811,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+52,98b7c1691811,High,Accounting Error,Incorrect Parameter,"When updating the vault assets, the entire strategy balance was mistakenly used as the decrement instead of just the portion exceeding the limit, leading to incorrect asset records and distorting the share allocation."
+53,9befb133ee74,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+54,9befb133ee74,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+55,9cc1dc4ae06a,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+56,9cc1dc4ae06a,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+57,9ddd6b83c27e,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+58,9ddd6b83c27e,Medium,ERC20,Approval Issue,ERC20 approve called without first resetting to zero. The known approve race condition allows a spender to use both old and new allowance.
+59,a1ee58021528,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+60,a1ee58021528,Medium,Input Validation,Missing Zero Address Check,Setter function accepts address parameter without zero-address validation. Setting critical addresses to address(0) can permanently brick the contract.
+61,a3e15237ea08,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+62,a3e15237ea08,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+63,a4d91fb1550f,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+64,a4d91fb1550f,High,Oracle,Price Manipulation,Spot price derived from DEX pool reserves or current state. This is trivially manipulable via flash loans within a single transaction.
+65,a8884f87db1a,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+66,a8884f87db1a,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+67,af8e4af75dc2,Medium,ERC20,Approval Issue,ERC20 approve called without first resetting to zero. The known approve race condition allows a spender to use both old and new allowance.
+68,af8e4af75dc2,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+69,afa60bc8003d,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+70,afa60bc8003d,Medium,Arithmetic,Integer Overflow,Arithmetic in unchecked block bypasses Solidity 0.8+ overflow protection. Ensure values are guaranteed to be within safe bounds.
+71,b155c4de6012,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+72,b155c4de6012,Medium,ERC20,Fee-on-Transfer,Token transfer to contract without before/after balance check. Fee-on-transfer tokens will cause accounting discrepancy between recorded and actual amounts.
+73,b2a8c124d062,Medium,ERC20,Fee-on-Transfer,Token transfer to contract without before/after balance check. Fee-on-transfer tokens will cause accounting discrepancy between recorded and actual amounts.
+74,b2a8c124d062,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+75,b7fc4d82013a,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+76,b7fc4d82013a,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+77,ba93b3b8d7cf,High,Reentrancy,Cross-function Reentrancy,External call with value transfer detected without reentrancy guard. State changes after external calls can be exploited via reentrancy attacks to drain funds.
+78,ba93b3b8d7cf,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+79,bb3018c8812c,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+80,bb3018c8812c,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+81,c20104cb90d7,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+82,c20104cb90d7,Medium,Input Validation,Missing Zero Address Check,Setter function accepts address parameter without zero-address validation. Setting critical addresses to address(0) can permanently brick the contract.
+83,c2426a2ab283,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+84,c2426a2ab283,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+85,d562802cb53a,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+86,d562802cb53a,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+87,d9b35c0c87a4,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+88,d9b35c0c87a4,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+89,dd17040a53bc,High,Reentrancy,Cross-function Reentrancy,External call with value transfer detected without reentrancy guard. State changes after external calls can be exploited via reentrancy attacks to drain funds.
+90,dd17040a53bc,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+91,e0d2d83ea351,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+92,e0d2d83ea351,Medium,ERC20,Fee-on-Transfer,Token transfer to contract without before/after balance check. Fee-on-transfer tokens will cause accounting discrepancy between recorded and actual amounts.
+93,e169bbefc6e2,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+94,e169bbefc6e2,Medium,DoS,External Call DoS,"External call inside a loop. If one recipient is a contract that reverts, the entire transaction fails, blocking all other recipients."
+95,e6e43dfea59f,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+96,e6e43dfea59f,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+97,e7921851ec01,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+98,e7921851ec01,Medium,ERC20,Fee-on-Transfer,Token transfer to contract without before/after balance check. Fee-on-transfer tokens will cause accounting discrepancy between recorded and actual amounts.
+99,e99e64a8abf1,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+100,e99e64a8abf1,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+101,ee25ec7abd40,High,Reentrancy,Cross-function Reentrancy,External call with value transfer detected without reentrancy guard. State changes after external calls can be exploited via reentrancy attacks to drain funds.
+102,ee25ec7abd40,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+103,fa1836e0615e,Medium,Reentrancy,Read-only Reentrancy,External call that may allow read-only reentrancy where view functions return stale state during execution of the external call.
+104,fa1836e0615e,Medium,DoS,Unbounded Operation,"Loop iterates over dynamically-sized array. If the array grows unboundedly, this can exceed block gas limit and cause permanent denial of service."
+105,fee749ecd513,Medium,Arithmetic,Unsafe Cast,"Downcasting to smaller integer type without overflow check. Values exceeding the target type range are silently truncated, potentially breaking protocol invariants."
+106,fee749ecd513,Medium,Input Validation,Missing Zero Address Check,Setter function accepts address parameter without zero-address validation. Setting critical addresses to address(0) can permanently brick the contract.
+107,empty,empty,empty,empty,empty
+108,empty,empty,empty,empty,empty
+109,empty,empty,empty,empty,empty
+110,empty,empty,empty,empty,empty
+111,empty,empty,empty,empty,empty
+112,empty,empty,empty,empty,empty
+113,empty,empty,empty,empty,empty
+114,empty,empty,empty,empty,empty
+115,empty,empty,empty,empty,empty
+116,empty,empty,empty,empty,empty
+117,empty,empty,empty,empty,empty
+118,empty,empty,empty,empty,empty
+119,empty,empty,empty,empty,empty
+120,empty,empty,empty,empty,empty
+121,empty,empty,empty,empty,empty
+122,empty,empty,empty,empty,empty
+123,empty,empty,empty,empty,empty
+124,empty,empty,empty,empty,empty
+125,empty,empty,empty,empty,empty
+126,empty,empty,empty,empty,empty
+127,empty,empty,empty,empty,empty
+128,empty,empty,empty,empty,empty
+129,empty,empty,empty,empty,empty
+130,empty,empty,empty,empty,empty
+131,empty,empty,empty,empty,empty
+132,empty,empty,empty,empty,empty
+133,empty,empty,empty,empty,empty
+134,empty,empty,empty,empty,empty
+135,empty,empty,empty,empty,empty
+136,empty,empty,empty,empty,empty
+137,empty,empty,empty,empty,empty
+138,empty,empty,empty,empty,empty
+139,empty,empty,empty,empty,empty
+140,empty,empty,empty,empty,empty
+141,empty,empty,empty,empty,empty
+142,empty,empty,empty,empty,empty
+143,empty,empty,empty,empty,empty
+144,empty,empty,empty,empty,empty
+145,empty,empty,empty,empty,empty
+146,empty,empty,empty,empty,empty
+147,empty,empty,empty,empty,empty
+148,empty,empty,empty,empty,empty
+149,empty,empty,empty,empty,empty
+150,empty,empty,empty,empty,empty
+151,empty,empty,empty,empty,empty
+152,empty,empty,empty,empty,empty
+153,empty,empty,empty,empty,empty
+154,empty,empty,empty,empty,empty
+155,empty,empty,empty,empty,empty
+156,empty,empty,empty,empty,empty
+157,empty,empty,empty,empty,empty
+158,empty,empty,empty,empty,empty
+159,empty,empty,empty,empty,empty
+160,empty,empty,empty,empty,empty
+161,empty,empty,empty,empty,empty
+162,empty,empty,empty,empty,empty
+163,empty,empty,empty,empty,empty
+164,empty,empty,empty,empty,empty
+165,empty,empty,empty,empty,empty
+166,empty,empty,empty,empty,empty
+167,empty,empty,empty,empty,empty
+168,empty,empty,empty,empty,empty
+169,empty,empty,empty,empty,empty
+170,empty,empty,empty,empty,empty
+171,empty,empty,empty,empty,empty
+172,empty,empty,empty,empty,empty
+173,empty,empty,empty,empty,empty
+174,empty,empty,empty,empty,empty
+175,empty,empty,empty,empty,empty
+176,empty,empty,empty,empty,empty
+177,empty,empty,empty,empty,empty
+178,empty,empty,empty,empty,empty
+179,empty,empty,empty,empty,empty
+180,empty,empty,empty,empty,empty
+181,empty,empty,empty,empty,empty
+182,empty,empty,empty,empty,empty
+183,empty,empty,empty,empty,empty
+184,empty,empty,empty,empty,empty
+185,empty,empty,empty,empty,empty
+186,empty,empty,empty,empty,empty
+187,empty,empty,empty,empty,empty
+188,empty,empty,empty,empty,empty
+189,empty,empty,empty,empty,empty
+190,empty,empty,empty,empty,empty
+191,empty,empty,empty,empty,empty
+192,empty,empty,empty,empty,empty
+193,empty,empty,empty,empty,empty
+194,empty,empty,empty,empty,empty
+195,empty,empty,empty,empty,empty
+196,empty,empty,empty,empty,empty
+197,empty,empty,empty,empty,empty
+198,empty,empty,empty,empty,empty
+199,empty,empty,empty,empty,empty
+200,empty,empty,empty,empty,empty
+201,empty,empty,empty,empty,empty
+202,empty,empty,empty,empty,empty
+203,empty,empty,empty,empty,empty
+204,empty,empty,empty,empty,empty
+205,empty,empty,empty,empty,empty
+206,empty,empty,empty,empty,empty
+207,empty,empty,empty,empty,empty
+208,empty,empty,empty,empty,empty
+209,empty,empty,empty,empty,empty
+210,empty,empty,empty,empty,empty
+211,empty,empty,empty,empty,empty
+212,empty,empty,empty,empty,empty
+213,empty,empty,empty,empty,empty
+214,empty,empty,empty,empty,empty
+215,empty,empty,empty,empty,empty
+216,empty,empty,empty,empty,empty
+217,empty,empty,empty,empty,empty
+218,empty,empty,empty,empty,empty
+219,empty,empty,empty,empty,empty
+220,empty,empty,empty,empty,empty
+221,empty,empty,empty,empty,empty
+222,empty,empty,empty,empty,empty
+223,empty,empty,empty,empty,empty
+224,empty,empty,empty,empty,empty
+225,empty,empty,empty,empty,empty
+226,empty,empty,empty,empty,empty
+227,empty,empty,empty,empty,empty
+228,empty,empty,empty,empty,empty
+229,empty,empty,empty,empty,empty
+230,empty,empty,empty,empty,empty
+231,empty,empty,empty,empty,empty
+232,empty,empty,empty,empty,empty
+233,empty,empty,empty,empty,empty
+234,empty,empty,empty,empty,empty
+235,empty,empty,empty,empty,empty
+236,empty,empty,empty,empty,empty
+237,empty,empty,empty,empty,empty
+238,empty,empty,empty,empty,empty
+239,empty,empty,empty,empty,empty
+240,empty,empty,empty,empty,empty
+241,empty,empty,empty,empty,empty
+242,empty,empty,empty,empty,empty
+243,empty,empty,empty,empty,empty
+244,empty,empty,empty,empty,empty
+245,empty,empty,empty,empty,empty
+246,empty,empty,empty,empty,empty
+247,empty,empty,empty,empty,empty
+248,empty,empty,empty,empty,empty
+249,empty,empty,empty,empty,empty
+250,empty,empty,empty,empty,empty
+251,empty,empty,empty,empty,empty
+252,empty,empty,empty,empty,empty
+253,empty,empty,empty,empty,empty
+254,empty,empty,empty,empty,empty
+255,empty,empty,empty,empty,empty
+256,empty,empty,empty,empty,empty
+257,empty,empty,empty,empty,empty
+258,empty,empty,empty,empty,empty
+259,empty,empty,empty,empty,empty
+260,empty,empty,empty,empty,empty
+261,empty,empty,empty,empty,empty
+262,empty,empty,empty,empty,empty
+263,empty,empty,empty,empty,empty
+264,empty,empty,empty,empty,empty
+265,empty,empty,empty,empty,empty
+266,empty,empty,empty,empty,empty
+267,empty,empty,empty,empty,empty
+268,empty,empty,empty,empty,empty
+269,empty,empty,empty,empty,empty
+270,empty,empty,empty,empty,empty
+271,empty,empty,empty,empty,empty
+272,empty,empty,empty,empty,empty
+273,empty,empty,empty,empty,empty
+274,empty,empty,empty,empty,empty
+275,empty,empty,empty,empty,empty
+276,empty,empty,empty,empty,empty
+277,empty,empty,empty,empty,empty
+278,empty,empty,empty,empty,empty
+279,empty,empty,empty,empty,empty
+280,empty,empty,empty,empty,empty
+281,empty,empty,empty,empty,empty
+282,empty,empty,empty,empty,empty
+283,empty,empty,empty,empty,empty
+284,empty,empty,empty,empty,empty
+285,empty,empty,empty,empty,empty
+286,empty,empty,empty,empty,empty
+287,empty,empty,empty,empty,empty
+288,empty,empty,empty,empty,empty
+289,empty,empty,empty,empty,empty
+290,empty,empty,empty,empty,empty
+291,empty,empty,empty,empty,empty
+292,empty,empty,empty,empty,empty
+293,empty,empty,empty,empty,empty
+294,empty,empty,empty,empty,empty
+295,empty,empty,empty,empty,empty
+296,empty,empty,empty,empty,empty
+297,empty,empty,empty,empty,empty
+298,empty,empty,empty,empty,empty
+299,empty,empty,empty,empty,empty
+300,empty,empty,empty,empty,empty
+301,empty,empty,empty,empty,empty
+302,empty,empty,empty,empty,empty
+303,empty,empty,empty,empty,empty
+304,empty,empty,empty,empty,empty
+305,empty,empty,empty,empty,empty
+306,empty,empty,empty,empty,empty
+307,empty,empty,empty,empty,empty
+308,empty,empty,empty,empty,empty
+309,empty,empty,empty,empty,empty
+310,empty,empty,empty,empty,empty
+311,empty,empty,empty,empty,empty
+312,empty,empty,empty,empty,empty
+313,empty,empty,empty,empty,empty
+314,empty,empty,empty,empty,empty
+315,empty,empty,empty,empty,empty
+316,empty,empty,empty,empty,empty
+317,empty,empty,empty,empty,empty
+318,empty,empty,empty,empty,empty
+319,empty,empty,empty,empty,empty
+320,empty,empty,empty,empty,empty
+321,empty,empty,empty,empty,empty
+322,empty,empty,empty,empty,empty
+323,empty,empty,empty,empty,empty
+324,empty,empty,empty,empty,empty
+325,empty,empty,empty,empty,empty
+326,empty,empty,empty,empty,empty
+327,empty,empty,empty,empty,empty
+328,empty,empty,empty,empty,empty
+329,empty,empty,empty,empty,empty
+330,empty,empty,empty,empty,empty
+331,empty,empty,empty,empty,empty
+332,empty,empty,empty,empty,empty
+333,empty,empty,empty,empty,empty
+334,empty,empty,empty,empty,empty
+335,empty,empty,empty,empty,empty
+336,empty,empty,empty,empty,empty
+337,empty,empty,empty,empty,empty
+338,empty,empty,empty,empty,empty
+339,empty,empty,empty,empty,empty
+340,empty,empty,empty,empty,empty
+341,empty,empty,empty,empty,empty
+342,empty,empty,empty,empty,empty
+343,empty,empty,empty,empty,empty
+344,empty,empty,empty,empty,empty
+345,empty,empty,empty,empty,empty
+346,empty,empty,empty,empty,empty
+347,empty,empty,empty,empty,empty
+348,empty,empty,empty,empty,empty
+349,empty,empty,empty,empty,empty
+350,empty,empty,empty,empty,empty
+351,empty,empty,empty,empty,empty
+352,empty,empty,empty,empty,empty
+353,empty,empty,empty,empty,empty
+354,empty,empty,empty,empty,empty
+355,empty,empty,empty,empty,empty
+356,empty,empty,empty,empty,empty
+357,empty,empty,empty,empty,empty
+358,empty,empty,empty,empty,empty
+359,empty,empty,empty,empty,empty
+360,empty,empty,empty,empty,empty
+361,empty,empty,empty,empty,empty
+362,empty,empty,empty,empty,empty
+363,empty,empty,empty,empty,empty
+364,empty,empty,empty,empty,empty
+365,empty,empty,empty,empty,empty
+366,empty,empty,empty,empty,empty
+367,empty,empty,empty,empty,empty
+368,empty,empty,empty,empty,empty
+369,empty,empty,empty,empty,empty
+370,empty,empty,empty,empty,empty
+371,empty,empty,empty,empty,empty
+372,empty,empty,empty,empty,empty
+373,empty,empty,empty,empty,empty
+374,empty,empty,empty,empty,empty
+375,empty,empty,empty,empty,empty
+376,empty,empty,empty,empty,empty
+377,empty,empty,empty,empty,empty
+378,empty,empty,empty,empty,empty
+379,empty,empty,empty,empty,empty
+380,empty,empty,empty,empty,empty
+381,empty,empty,empty,empty,empty
+382,empty,empty,empty,empty,empty
+383,empty,empty,empty,empty,empty
+384,empty,empty,empty,empty,empty
+385,empty,empty,empty,empty,empty
+386,empty,empty,empty,empty,empty
+387,empty,empty,empty,empty,empty
+388,empty,empty,empty,empty,empty
+389,empty,empty,empty,empty,empty
+390,empty,empty,empty,empty,empty
+391,empty,empty,empty,empty,empty
+392,empty,empty,empty,empty,empty
+393,empty,empty,empty,empty,empty
+394,empty,empty,empty,empty,empty
+395,empty,empty,empty,empty,empty
+396,empty,empty,empty,empty,empty
+397,empty,empty,empty,empty,empty
+398,empty,empty,empty,empty,empty
+399,empty,empty,empty,empty,empty
+400,empty,empty,empty,empty,empty

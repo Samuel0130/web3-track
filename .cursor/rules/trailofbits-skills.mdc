@@ -1,0 +1,47 @@
+---
+description: 全项目启用 Trail of Bits skills（Bastet / 合约审计 / 漏洞挖掘）
+alwaysApply: true
+---
+
+# Trail of Bits Skills（本地）
+
+本仓库在 `onesavie-bastet/vendor/trailofbits-skills` 含上游副本（来源：<https://github.com/trailofbits/skills>）。在 **Bastet / 合约漏洞挖掘 / submission** 时，应 **Read 对应 `SKILL.md` 并按其工作流执行**。
+
+## 必用顺序（建议）
+
+1. **入口与攻击面** —  
+   `onesavie-bastet/vendor/trailofbits-skills/plugins/entry-point-analyzer/skills/entry-point-analyzer/SKILL.md`
+
+2. **深度上下文** —  
+   `onesavie-bastet/vendor/trailofbits-skills/plugins/audit-context-building/skills/audit-context-building/SKILL.md`
+
+3. **找同类变种** —  
+   `onesavie-bastet/vendor/trailofbits-skills/plugins/variant-analysis/skills/variant-analysis/SKILL.md`
+
+4. **误报闸门** —  
+   `onesavie-bastet/vendor/trailofbits-skills/plugins/fp-check/skills/fp-check/SKILL.md`
+
+## 智能合约专项（building-secure-contracts）
+
+- `onesavie-bastet/vendor/trailofbits-skills/plugins/building-secure-contracts/skills/guidelines-advisor/SKILL.md`
+- `onesavie-bastet/vendor/trailofbits-skills/plugins/building-secure-contracts/skills/secure-workflow-guide/SKILL.md`
+- `onesavie-bastet/vendor/trailofbits-skills/plugins/building-secure-contracts/skills/token-integration-analyzer/SKILL.md`
+- `onesavie-bastet/vendor/trailofbits-skills/plugins/building-secure-contracts/skills/audit-prep-assistant/SKILL.md`
+- EVM 模式参考：  
+  `onesavie-bastet/vendor/trailofbits-skills/plugins/building-secure-contracts/skills/cosmos-vulnerability-scanner/resources/EVM_VULNERABILITY_PATTERNS.md`
+
+## 其他（按需）
+
+- `onesavie-bastet/vendor/trailofbits-skills/plugins/sharp-edges/skills/sharp-edges/SKILL.md`
+- `onesavie-bastet/vendor/trailofbits-skills/plugins/insecure-defaults/skills/insecure-defaults/SKILL.md`
+- `onesavie-bastet/vendor/trailofbits-skills/plugins/static-analysis/skills/semgrep/SKILL.md`
+
+## Bastet 评分
+
+- 少报、验证后再写 CSV；`description` 写具体函数与数据流（英文技术描述）。
+
+## 更新 vendor
+
+```text
+git -C onesavie-bastet/vendor/trailofbits-skills pull
+```
